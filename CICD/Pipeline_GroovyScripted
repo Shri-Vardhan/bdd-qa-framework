@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    def resultDetails = ""
+    resultHTMLFile = 'Result.html'
+
+    try {
+        echo "Build number"
+        echo "${env.BUILD_NUMBER}"
+        myFreeStyleProj()
+
+    } catch (all) {
+        currentBuild.result = 'FAILURE'
+    }
+
+    finally {
+        echo "Message from finally block"
+    }
+}
+
+
+def myFreeStyleProj() {
+    stage('Title: My Free Style Project')
+    echo 'Title: My Free Style Project'
+
+    def job = build job: 'MtFreeStyleProject', propagate: false,
+            parameters: [
+
+            ]
+
+}
+

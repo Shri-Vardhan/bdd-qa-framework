@@ -1,0 +1,15 @@
+.project
+.settings
+.classpath
+*.iml
+target
+target_junit
+*.bat
+*.cache
+.metadata
+.idea/
+*.versionsBackup
+*.orig
+.recommenders/
+nbproject
+.editorconfig

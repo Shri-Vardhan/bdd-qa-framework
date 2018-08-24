@@ -1,0 +1,84 @@
+***** Command line commands************
+
+//Make a Build
+> gradle assemble
+
+
+//Make a build, also include My-Utils as part of main build
+> gradle assemble --include-build ../my-utils
+
+
+
+// Make a build, show compile configurations, also include My-Utils as part of main build
+> gradle dependencies --configuration compile --include-build ../my-utils
+
+
+// Execute project, include My-Utils as part of main build
+> gradle run --include-build ../my-utils
+
+// Command to run a plugin named 'greet'
+> gradle greet
+
+
+
+// Tips for commands
+If you dont want to type --include in the commands, you can add this config in Settings-gradle file
+
+
+***** build.gradle ************
+apply plugin: 'java'
+apply plugin 'application'
+apply plugin: 'idea'
+
+group "org.sample"
+version "1.0"
+
+//
+mainClassName = "org.sample.myapp.Main"
+
+
+// Below are binary dependencies
+dependencies{
+	compile "org.sample:number-utils:1.0"
+	compile "org.sample:string-utils:1.0"
+}
+
+
+// Repository locations: few examples ivy, jcenter.. etc (this is like specify JFrog location)  
+repositories{
+
+	ivy{
+		url project.file("../local-repo")
+	}
+
+	jcenter()
+}
+
+
+
+
+
+***** Settings.gradle ************
+
+// You specify root projectName here
+rootProject.name=''
+
+
+// My Project include below both projects part of my project
+includeBuild '../my-app'
+includeBuild '../my-utils'
+
+
+// If your project is self contained project, then you might not find My-Utils after you check you code,
+// so you can include if condition like this
+if(file("../my-Utils").exists()){
+	includeBuild "../my-Utils"
+}
+
+
+// This is how you can include modules as part of your project run (this will replace dependencies specified in build.gradle
+// Meaning for below command : for every file in the modules folder, that is a directory include that as a build{ File... this is incomplete ???)
+file('modules').listFiles().findAll {it.directory }.each
+	includeBuild moduleBuild
+}
+

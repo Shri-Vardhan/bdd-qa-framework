@@ -1,0 +1,62 @@
+{
+  "library": [
+    {
+      "id": 1,
+      "title": "Oops Concepts",
+      "author": "Peter Weston",
+      "authordetails": [
+        {
+          "email": "Peter@gmail.com",
+          "phone": "11111111",
+          "address": "London"
+        },
+        {
+          "email": "Peter@Hotmail.com",
+          "phone": "22222222",
+          "address": "USA"
+        }
+      ],
+      "referencebooks": [
+        {
+          "id": "1A",
+          "title": "Oops in C",
+          "author": "Kennady"
+        },
+        {
+          "id": "1B",
+          "title": "Oops in JAva",
+          "author": "Robert"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Business Concepts",
+      "author": "Alex",
+      "authordetails": [
+        {
+          "email": "Alex@gmail.com",
+          "phone": "33333333",
+          "address": "Germany"
+        },
+        {
+          "email": "Alex@Hotmail.com",
+          "phone": "44444444",
+          "address": "France"
+        }
+      ],
+      "referencebooks": [
+        {
+          "id": "2A",
+          "title": "Business in shipping",
+          "author": "RB Ruburt"
+        },
+        {
+          "id": "2B",
+          "title": "Business in retail",
+          "author": "Adam"
+        }
+      ]
+    }
+  ]
+}

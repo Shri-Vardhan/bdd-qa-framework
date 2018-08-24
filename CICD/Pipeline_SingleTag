@@ -1,0 +1,25 @@
+pipeline {
+   agent {
+       label params.AGENT_NAME
+   }
+    stages {
+        stage('Compile and execution stage') {
+            steps {
+                script {
+                    echo "Compile and execute..."
+                    sh "/opt/maven/bin/mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @Unix\""
+                }
+            }
+            post {
+                success {
+                    echo "Compile / Execution success"
+                }
+                failure {
+                    echo "Compile / Execution failed"
+                }
+            }
+        }
+    }
+
+}
+

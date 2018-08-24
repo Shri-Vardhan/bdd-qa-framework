@@ -1,0 +1,65 @@
+# ************ Clean and install single module, only common module ************
+    mvn clean install -pl common
+
+
+# ************ Clean and install more than one module, common and a functional module ************
+    mvn clean install -pl common,rest
+
+
+# ************ Execute test with given profile name,  -Denv='<ProfileName>' ************
+    mvn clean install -pl common,rest -Denv=local
+    mvn clean install -pl common,rest -Denv=pre-production
+
+    Note: Profiles behaviour
+    1. To execute a profile, make sure that you created profile in common and child modules.
+    2. If a property is defined in child module, then property in common module is ignored
+    3. If a property is not defined in child module, then property is read from common module
+    4. You can have few properties defined in common module and other properties defined in child module for a profile
+
+
+# ************ Execute tests using single tag, like @TagA ************
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @All"
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01"
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority02"
+
+    Note:
+    1. If this tag is set at feature level, all scenarios in that feature will be executed
+    2. If this tag is not set at feature level, but if it is set at scenario level, then only that particular scenario is executed
+
+
+# ************ Execute test using more than one tag  with OR operator,like @TagA OR @TagB ************
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01,@Priority02"
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01 or @Priority02"
+
+
+# ************ Execute tests using more than one tag with AND operator,like @TagA AND @TagB ************
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01 --tags @Priority02"
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @All --tags @Regression"
+
+
+# ************ Ignore test for execution using ~ **********
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01,~@Priority02"
+    Note: Will execute only tests with tags @Priority01 and all tests with tags @Priority02 are ignored
+
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @All,~@Priority01"
+    Note: In this command, tests with Priority01 tag will also be executed as part of @All tag
+
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @All --tags ~@Priority01"
+    Note: In this command, tests with Priority01 tag will not be executed
+
+
+# ************ Skip tests for execution ************
+    # -Dmaven.test.skip=true
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01,@Priority02" -Dmaven.test.skip=true
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01 or @Priority02" -Dmaven.test.skip=true
+
+    # -DskipTests=true
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01,@Priority02" -DskipTests=true
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @Priority01 or @Priority02" -DskipTests=true
+
+
+# ************  Use -DfailIfNoTests=false, to pass your test when no tags found (no tests executed) ************
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @FalseTag01,@FalseTag02" -DfailIfNoTests=false
+    mvn clean install -pl common,rest -Denv=pre-production -Dcucumber.options="--tags @FalseTag01 --tags @FalseTag02" -DfailIfNoTests=false
+
+#  ************   ************

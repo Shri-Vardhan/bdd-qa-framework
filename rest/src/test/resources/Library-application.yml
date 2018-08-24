@@ -1,0 +1,28 @@
+library.api:
+  protocol: http
+  host: localhost
+  port: 3000
+  base:
+  version:
+
+
+---
+spring.profiles: local
+
+# Uncomment below property values if you want to overwrite common module property values
+# Both hosts and port values will be over written
+#Sqlserver:
+#  hosts: 192.0.0.7,192.0.0.8,192.0.0.9
+#  port: 8082
+
+
+---
+spring:
+  profiles: pre-production
+
+# Uncomment below property values if you want to overwrite common module property values
+# Since port value is not specified here, its value will be read from common module
+
+Sqlserver:
+  hosts: 192.0.0.10,192.0.0.11,192.0.0.12
+

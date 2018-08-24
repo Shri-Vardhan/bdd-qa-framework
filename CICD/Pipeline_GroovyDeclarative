@@ -1,0 +1,31 @@
+pipeline {
+   agent {
+       label 'master'
+   }
+
+	environment{
+		resultDetails = ""
+		resultHTMLFile = "Result.html"
+	}
+
+	stages{
+	    stage('StageA'){
+	         steps {
+	             script{
+	                 echo 'installing agent'
+	                 echo "${env.BUILD_NUMBER}"
+	                 job = build job: 'MyFreeStyleProject', propagate: false,
+                        parameters: [
+
+                        ]
+	             }
+	         }
+	    }
+	    stage('StageB'){
+	         steps {
+	             echo 'uninstalling agent'
+	         }
+
+	    }
+	}
+}

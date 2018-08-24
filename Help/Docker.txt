@@ -1,0 +1,49 @@
+
+docker -v
+docker version
+docker --version
+docker info
+
+docker --help
+docker image --help
+docker container --help
+docker container run --help
+
+docker search ubuntu
+docker pull ubuntu
+docker run ubuntu
+docker run -it ubuntu bash
+cntrl p + cntrl q
+docker exec -it <docker-id> bash
+
+
+docker images
+docker image ls
+docker image ls -aq
+docker image rm <image_name>
+docker images rm -f $(docker images ls -aq)
+
+
+docker ps -a
+docker container ls -a
+docker rm -f <containerid>
+docker container rm -f <containerid>
+docker container rm -f $(docker ps -a)
+docker container rm -f $(docker container ls -aq)
+
+
+docker-machine start, which starts your machine, 
+docker-machine stop, which kills it.
+docker-machine ip prints out the IP address of the machine that it's currently connected to, 
+docker-machine ssh connects to that machine and gives you a command prompt
+docker-machine scp for copying files into and out of your virtual machine and 
+docker-machine upgrade, which will install the latest version of Docker into your virtual machine.
+
+
+
+Scenario-01: Run Ubuntu bash, exit from ubuntu with out stopping ubuntu, then get back into ubuntu bash
+docker run -it ubuntu bash
+cntrl P+q
+docker exec -it <docker-id> bash
+
+

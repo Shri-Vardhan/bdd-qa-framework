@@ -1,0 +1,41 @@
+logging:
+  level:
+    org.springframework.web: INFO
+    com.veritas: INFO
+    com.datastax.driver.core: ERROR
+
+---
+spring:
+  profiles: local
+
+Sqlserver:
+  hosts: 192.0.0.1,192.0.0.2,192.0.0.3
+  port: 8080
+
+Oracle:
+  hosts:
+    - 192.168.10.4
+  port: 8081
+
+Selenium:
+    browser: chrome
+    driveType:
+    url: bbc.co.uk
+
+---
+spring:
+  profiles: pre-production
+
+Sqlserver:
+  hosts: 192.0.0.4,192.0.0.5,192.0.0.6
+  port: 8081
+
+Oracle:
+  hosts:
+    - 192.168.10.4
+  port: 8081
+
+Selenium:
+    browser: chrome
+    driveType:
+    url: bbc.co.uk

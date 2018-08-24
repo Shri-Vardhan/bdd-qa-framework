@@ -1,0 +1,39 @@
+*************** CURL and Docker ********************************************
+sudo apt-get install curl
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update
+apt-cache policy docker-ce
+sudo apt-get install -y docker-ce
+sudo systemctl status docker
+sudo usermod -aG docker ${USER}
+su - ${USER}
+id -nG
+sudo usermod -aG docker YOUR_username
+
+apt install docker-compose
+
+*************** SSH server - Ubuntu server ***************************************
+
+sudo apt-get update
+sudo apt-get install openssh-server
+sudo ufw allow 22
+
+****************Docker-compose mysql********************************************************************
+version: '2'
+
+services:
+ mysql-dev:
+  image: mysql:8.0.2
+  environment:
+    MYSQL_ROOT_PASSWORD: Password1
+    MYSQL_DATABASE: chandra
+  ports:
+    - 3308:3306
+
+
+*******************************************8
+
+ls
+ls -la
+ls -la .git

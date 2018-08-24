@@ -1,0 +1,158 @@
+*********** Basic git commands *******************
+git --version
+git config --list
+git init
+git status
+
+git config --global user.name "Chandra"
+git config --global user.email "chandra@gmail.com"
+
+git clone repository_url
+
+cat .git/HEAD
+cat .git/refs/heads/master
+
+
+
+*********** Logs ***********************************
+git log
+
+limit to n number of logs statements
+git log -n
+
+git log --since=2012-06-15
+git log --until=2012-06-15
+git log --author="Chandra"
+git log --grep="Init"
+git log HEAD
+
+Show unwanted files
+git clean -n
+
+Delete files that are not in repository
+git clean -f
+
+git log --graph --oneline --decorate -all
+
+*********** Add files to staging *******************
+Add single file to staging
+git add test01.txt
+
+Adding more than one file to staging
+git add test01.txt test02.txt
+
+Add all files to staging
+git add .
+
+
+************ Remove file ***************
+Remove file from staging
+git rm --cached filename.txt
+
+Remove more than one file from staging
+git reset HEAD test02.txt test03.txt
+
+Delete repositry if you deleted a local file
+git rm filename.txt
+
+
+*********** Commiting staging *******************
+Commit with some message
+git commit -m "some message"
+
+Commit all file with out staging area
+git commit -am "some message"
+
+update commit message (immediate commit message only)
+git commit --amend (Commands: i for insert, :wq for save and exit)
+git commit --amend -m "new message"
+
+Commit only single file from stating area
+git commit filename.txt -m "some message"
+
+
+*********** Discard changes *******************
+Revert local working directory - single file
+git checkout -- filename.txt
+
+Revert local working directory - more than one file
+git checkout -- file01.txt file02.txt
+
+Get commited file into local repository 
+git checkout commit-Id -- filename
+
+
+*********** Comparing *******************
+Compare local file with file in repository
+git diff test01.txt
+
+Compare file in staged with file in repository
+git diff --staged test01.txt
+
+Revert your local working directory
+git checkout test01.txt
+
+
+********** Branch ***************
+Get current branch name
+git branch
+
+show remote branches
+git branch -r
+
+show all branches
+git branch -a
+
+create branch with name 'demo'
+git branch demo
+
+create branch with name 'demo' then check in
+git checkout demo
+git checkout -b demo
+
+Delete branch with name 'demo'
+git branch -D demo
+
+Switch to branch named 'demo'
+git checkout demo
+
+Push your local branch 'demo' changes to repository
+git push --set-upstream origin demo
+
+********** Merging ***************
+Merge demo branch into Master (You should be in master)
+git merge demo
+
+Merge Master into Demo branch (you chould be in demo)
+git merge master
+git merge origin/master
+
+********* Stash ***************
+git stash save "Your branch-name and change details"
+git stash list
+git stash show stash@{0}
+git stash pop stash@{0} - [remove compy in the stash]
+git stash apply stash@{0} - [leave copy in the stash]
+git stash deop stash@{0} - [remove from stash list]
+git stash clear - [clear all from stash list]
+
+
+********* Squashing ***************
+multiple single commits as single commits
+git rebase -i HEAD~3
+
+
+********** SCENARIO - 01 **************
+Create a new project then push into bitbucker
+a. Create a project with a project-name, then git init
+b. Create and then add all files to staging
+c. Commit all files with proper message
+d. Create a repository in bit bucket and copy project-URL
+e. git remote add project-name project-URL
+	or
+   git remote add origin project-URL
+f. git push --set-upstream project-name master
+	or
+   git push --set-upstream origin master
+
+

@@ -1,0 +1,37 @@
+
+@SpringBootApplication
+In a Spring Boot project, we typically set the main application class with the @SpringBootApplication annotation.
+Under the hood, @SpringBootApplication is a composition of the @Configuration, @ComponentScan, and
+@EnableAutoConfiguration annotations. With this default setting, Spring Boot will auto scan for components
+in the current package (containing the @SpringBoot main class) and its sub packages.
+
+
+Spring Boot Annotations
+@ComponentScan(basePackages = {"com.some.package.name"})
+It informs the Spring to automatically discover and declare beans.
+i,e beans in spring application can now be declared and registered without <bean>
+It scans packages and all subpackages, looking for classes that could be automatically registered as beans in the spring container.
+
+
+@Component
+Indicates that the class defines a Spring component
+
+
+@Controller
+Indicates that the class defines a Spring MVC controller
+
+@Service
+Indicates that the class defines a Service
+
+@Repository
+Indicates that the class defines a data repository
+
+@Configuration
+marks the class as a source of bean definitions
+
+@ConfigurationProperties
+binds and validates the external configurations to a configuration class
+
+@EnableConfigurationProperties
+this annotation is used to enable @ConfigurationProperties annotated beans in the Spring application
+
