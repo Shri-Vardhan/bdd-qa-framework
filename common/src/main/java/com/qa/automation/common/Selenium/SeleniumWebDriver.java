@@ -30,7 +30,7 @@ public class SeleniumWebDriver {
         EventFiringWebDriver driver = null;
 
         DesiredCapabilities desCap = null;
-        if (!seleniumProperties.getUIAutomation())
+        if (seleniumProperties.getUIAutomation())
             switch (seleniumProperties.getBrowser()) {
                 case "chrome": {
                     desCap = DesiredCapabilities.chrome();
@@ -59,7 +59,7 @@ public class SeleniumWebDriver {
             Set this value in application.yml file under environment details
             Note: Make sure that you update all other profiles if you have any.
          */
-        if (!seleniumProperties.getUIAutomation())
+        if (seleniumProperties.getUIAutomation())
             if (seleniumProperties.getDriveType().equalsIgnoreCase("simple")) {
                 wdriver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
                 return wdriver;

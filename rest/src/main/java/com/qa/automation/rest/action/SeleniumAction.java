@@ -3,6 +3,7 @@ package com.qa.automation.rest.action;
 import com.qa.automation.common.Selenium.SeleniumWebDriver;
 import com.qa.automation.common.properties.SeleniumProperties;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -23,13 +24,13 @@ public class SeleniumAction {
     }
 
     public void loadApplication() {
-        WebDriver driver = seleniumWebDriver.getDriver();
+        WebDriver driver = getDriver();
         String url = "http://" + seleniumProperties.getUrl();
         driver.get(url);
     }
 
     public void loadUrl(String url) {
-        WebDriver driver = seleniumWebDriver.getDriver();
+        WebDriver driver = getDriver();
         driver.get(url);
     }
 
@@ -56,4 +57,10 @@ public class SeleniumAction {
             System.out.println("\n" + elements.get(i).getAttribute("name"));
     }
 
+    private WebDriver getDriver() {
+        WebDriver driver = seleniumWebDriver.getDriver();
+        if (driver == null)
+            Assert.fail("WebDriver not initialized: Set UIAutomation value to : True");
+        return driver;
+    }
 }
