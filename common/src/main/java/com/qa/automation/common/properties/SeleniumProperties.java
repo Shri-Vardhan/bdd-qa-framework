@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 @Data
 public class SeleniumProperties {
     private String browser;
+    private Boolean UIAutomation;
     private String driveType;
     private String url;
 }
