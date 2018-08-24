@@ -3,21 +3,21 @@ pipeline {
 
     stages {
         stage('Compile stage...') {
-
+steps {
             if (env.BRANCH_NAME == 'master') {
-                steps {
+
                     script {
                         bat " mvn clean compile -pl common,rest -Denv=pre-production"
                        }
-                 }
+
             } else {
-                steps {
+
                     script {
                         sh " mvn clean compile -pl common,rest -Denv=pre-production"
                     }
-                }
-            }
 
+            }
+ }
             post {
                 success {
                     echo "Code compiled sucessfully"
