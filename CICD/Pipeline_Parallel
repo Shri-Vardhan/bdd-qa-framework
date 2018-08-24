@@ -3,9 +3,18 @@ pipeline {
 
     stages {
         stage('Compile stage...') {
-            steps {
-                script {
-                    bat " mvn clean compile -pl common,rest -Denv=pre-production"
+
+            if (env.BRANCH_NAME == 'master') {
+                steps {
+                    script {
+                        bat " mvn clean compile -pl common,rest -Denv=pre-production"
+                       }
+                 }
+            } else {
+                steps {
+                    script {
+                        sh " mvn clean compile -pl common,rest -Denv=pre-production"
+                    }
                 }
             }
 
@@ -22,40 +31,6 @@ pipeline {
         }
 
 
-        stage("Compile Stage") {
-        parallel{
-                 stage("Execution with tag @stage01") {
-                     steps {
-                          bat " mvn clean compile -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @stage01\""
-                     }
-                 }
-
-                  stage("Execution with tag @stage02") {
-                      steps {
-                           bat " mvn clean compile -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @stage02\""
-                      }
-                  }
-            }
-        }
-
-
-        stage("Execution Stage") {
-        parallel{
-                 stage("Execution with tag @stage01") {
-                     steps {
-                          bat " mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @stage01\""
-                     }
-                 }
-
-                  stage("Execution with tag @stage02") {
-                      steps {
-                           bat " mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @stage02\""
-                      }
-                  }
-            }
-        }
-
-    }
 
     post {
         always {
