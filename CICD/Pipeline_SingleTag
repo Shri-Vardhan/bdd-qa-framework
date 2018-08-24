@@ -7,7 +7,7 @@ pipeline {
             steps {
                 script {
                     echo "Compile and execute..."
-                    sh "/opt/maven/bin/mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags ${TAGNAME}\""
+                    sh "/opt/maven/bin/mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags JenkinSlave\""
                 }
             }
             post {
