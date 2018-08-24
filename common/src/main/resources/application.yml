@@ -38,5 +38,6 @@ Oracle:
 
 Selenium:
     browser: chrome
+    UIAutomation: False
     driveType:
     url: bbc.co.uk
