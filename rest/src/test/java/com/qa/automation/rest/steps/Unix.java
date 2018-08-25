@@ -69,42 +69,38 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-        String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
-        String responseString = runUnixCommandAndReturnFirstLine(command);
+        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+        log.info("Command executed: " + command);
+        String responseString = executeScript(command);
         System.out.println("Response String received: " + responseString);
     }
 
 
-    public String runUnixCommandAndReturnFirstLine(String command)
-            throws AutomationTestException {
-        return runUnixCommandAndReturnFirstLine(command, -1);
-    }
+    public String executeScript(String postScriptCommand) {
+        StringBuilder result = new StringBuilder("fail");
 
-
-    public String runUnixCommandAndReturnFirstLine(String command, int waitTimeInMins)
-            throws AutomationTestException {
         try {
-            Process p = Runtime.getRuntime().exec(command);
-            if (waitTimeInMins == -1) {
-                p.waitFor();
-            } else {
-                p.waitFor(waitTimeInMins, TimeUnit.MINUTES);
+            Process p = Runtime.getRuntime().exec(postScriptCommand);
+
+            BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String line;
+            while ((line = inputReader.readLine()) != null) {
+                result = new StringBuilder("success");
             }
-            int status = p.exitValue();
-            if (status != 0) {
-                return null;
+
+            if (result.toString().equals("fail")) {
+                BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
+                while ((line = errorReader.readLine()) != null) {
+                    result = new StringBuilder("\n").append(line);
+                }
             }
-            BufferedReader buf = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            String readLine = buf.readLine();
-            buf.close();
-            p.destroy();
-            return readLine;
+            p.waitFor();
+            //p.destroy();
+
         } catch (Exception e) {
-            throw new AutomationTestException(
-                    String.format("Exception '%s' raised in '%s' method in %s class", e.getMessage(), new Object() {
-                    }.getClass().getEnclosingMethod().getName(), new Object() {
-                    }.getClass().getEnclosingClass().getName()));
+            System.out.println("Error running command: " + postScriptCommand);
         }
+        return result.toString();
     }
 
 
