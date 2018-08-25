@@ -88,6 +88,7 @@ public class Unix {
             while ((line = inputReader.readLine()) != null) {
                 result = new StringBuilder("success");
             }
+            System.out.println("Output for the command executed: " + line);
 
             if (result.toString().equals("fail")) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
