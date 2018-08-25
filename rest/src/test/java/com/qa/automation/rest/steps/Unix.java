@@ -72,6 +72,7 @@ public class Unix {
         String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
         String responseString = runUnixCommandAndReturnFirstLine(command);
         System.out.println("Response String received: " + responseString);
+        log.info("*********** Executed command sucessfully ************* "  + command);
     }
 
 
