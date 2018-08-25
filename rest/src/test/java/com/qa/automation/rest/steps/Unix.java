@@ -69,15 +69,46 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home";
-       // String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
-        String responseString = runUnixCommandAndReturnFirstLine(command);
+        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+        String responseString = executeScript(command);
         System.out.println("Response String received: " + responseString);
         log.info("*********** Executed command sucessfully ************* "  + command);
     }
 
 
-    public String runUnixCommandAndReturnFirstLine(String command)
+
+    public String executeScript(String postScriptCommand) {
+        StringBuilder result = new StringBuilder("fail");
+
+        try {
+            Process p = Runtime.getRuntime().exec(postScriptCommand);
+
+            BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String line;
+            while ((line = inputReader.readLine()) != null) {
+                result = new StringBuilder("success");
+            }
+
+            if (result.toString().equals("fail")) {
+                BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
+                while ((line = errorReader.readLine()) != null) {
+                    result = new StringBuilder("\n").append(line);
+                }
+            }
+            p.waitFor();
+            //p.destroy();
+
+        } catch (Exception e) {
+            System.out.println("Error running command: " + postScriptCommand);
+        }
+        return result.toString();
+    }
+
+
+
+
+
+    public  String runUnixCommandAndReturnFirstLine(String command)
             throws AutomationTestException {
         return runUnixCommandAndReturnFirstLine(command,-1);
     }
@@ -93,6 +124,8 @@ public class Unix {
                 p.waitFor(waitTimeInMins, TimeUnit.MINUTES);
             }
             int status = p.exitValue();
+            log.info("Command execution status code: " + status);
+
             log.info(String.format("Executed command status : '%s' ",((status==0) ? "Success":"Fail")));
             if(status != 0){
                 return null;
