@@ -1,9 +1,5 @@
 package com.qa.automation.rest.steps;
 
-import cucumber.api.PendingException;
-import static com.qa.automation.common.properties.JenkinsParameters.NODE_SERVER_USER_NAME;
-import static com.qa.automation.common.properties.JenkinsParameters.NODE_SERVER_IP_ADDRESS;
-
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
 import java.io.BufferedReader;
@@ -73,12 +69,10 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+        String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
         String responseString = runUnixCommandAndReturnFirstLine(command);
         System.out.println("Response String received: " + responseString);
     }
-
-
 
 
     public String runUnixCommandAndReturnFirstLine(String command)
@@ -112,8 +106,6 @@ public class Unix {
                     }.getClass().getEnclosingClass().getName()));
         }
     }
-
-
 
 
     public class AutomationTestException extends Exception {
