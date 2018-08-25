@@ -1,5 +1,9 @@
 package com.qa.automation.rest.steps;
 
+import cucumber.api.PendingException;
+import static com.qa.automation.common.properties.JenkinsParameters.NODE_SERVER_USER_NAME;
+import static com.qa.automation.common.properties.JenkinsParameters.NODE_SERVER_IP_ADDRESS;
+
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
 import java.io.BufferedReader;
@@ -70,81 +74,46 @@ public class Unix {
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
         String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
-        String responseString = executeScript(command);
+        String responseString = runUnixCommandAndReturnFirstLine(command);
         System.out.println("Response String received: " + responseString);
-        log.info("*********** Executed command sucessfully ************* "  + command);
-    }
-
-
-
-    public String executeScript(String postScriptCommand) {
-        StringBuilder result = new StringBuilder("fail");
-
-        try {
-            Process p = Runtime.getRuntime().exec(postScriptCommand);
-
-            BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
-            String line;
-            while ((line = inputReader.readLine()) != null) {
-                result = new StringBuilder("success");
-            }
-            System.out.println("Output for the command executed: " + line);
-
-            if (result.toString().equals("fail")) {
-                BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
-                while ((line = errorReader.readLine()) != null) {
-                    result = new StringBuilder("\n").append(line);
-                }
-            }
-            p.waitFor();
-            //p.destroy();
-
-        } catch (Exception e) {
-            System.out.println("Error running command: " + postScriptCommand);
-        }
-        return result.toString();
     }
 
 
 
 
-
-    public  String runUnixCommandAndReturnFirstLine(String command)
+    public String runUnixCommandAndReturnFirstLine(String command)
             throws AutomationTestException {
-        return runUnixCommandAndReturnFirstLine(command,-1);
+        return runUnixCommandAndReturnFirstLine(command, -1);
     }
 
-    public String runUnixCommandAndReturnFirstLine(String command,int waitTimeInMins)
+
+    public String runUnixCommandAndReturnFirstLine(String command, int waitTimeInMins)
             throws AutomationTestException {
         try {
-            log.info(String.format("Command to execute : '%s'", command));
             Process p = Runtime.getRuntime().exec(command);
-            if(waitTimeInMins == -1){
+            if (waitTimeInMins == -1) {
                 p.waitFor();
-            }else{
+            } else {
                 p.waitFor(waitTimeInMins, TimeUnit.MINUTES);
             }
             int status = p.exitValue();
-            log.info("Command execution status code: " + status);
-
-            log.info(String.format("Executed command status : '%s' ",((status==0) ? "Success":"Fail")));
-            if(status != 0){
+            if (status != 0) {
                 return null;
             }
             BufferedReader buf = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String readLine = buf.readLine();
             buf.close();
             p.destroy();
-            log.info(String.format("Returned first line: '%s'", readLine));
             return readLine;
         } catch (Exception e) {
-            log.error("Exception : ", e.getMessage());
             throw new AutomationTestException(
                     String.format("Exception '%s' raised in '%s' method in %s class", e.getMessage(), new Object() {
                     }.getClass().getEnclosingMethod().getName(), new Object() {
                     }.getClass().getEnclosingClass().getName()));
         }
     }
+
+
 
 
     public class AutomationTestException extends Exception {
