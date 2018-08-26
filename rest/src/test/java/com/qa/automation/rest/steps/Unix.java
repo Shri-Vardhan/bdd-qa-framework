@@ -69,7 +69,14 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
+
+        /*
         String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
+        Response String received:        ssh: Could not resolve hostname 192.168.0.53ls: Name or service not known
+        */
+
+        String command = "ssh " + userName + "@" + serverIP + " pwd";
+
         log.info("Command executed: " + command);
         String responseString = executeScript(command);
         System.out.println("Response String received: " + responseString);
