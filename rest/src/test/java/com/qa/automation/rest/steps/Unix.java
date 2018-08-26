@@ -77,7 +77,7 @@ public class Unix {
         String command = "ssh " + userName + "@" + serverIP + " pwd";
 
         log.info("Command executed: " + command);
-        String responseString = runUnixCommandAndReturnFirstLine(command);
+        String responseString = executeScript(command);
         System.out.println("\n\n Begining of Response\n\n");
 
         System.out.println(responseString);
