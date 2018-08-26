@@ -75,10 +75,10 @@ public class Unix {
         */
 // Valid Commands
         //String command = "ssh " + userName + "@" + serverIP + " pwd";
-        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+        //String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
 
 // InValid Commands (Syntax error in command)
-        //String command = "ssh " + userName + "@" + serverIP + " pwd";
+        String command = "ssh " + userName + "@" + serverIP + "pwd";
 
 
 
