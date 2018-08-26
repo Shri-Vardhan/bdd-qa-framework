@@ -69,7 +69,7 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+        String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
         log.info("Command executed: " + command);
         String responseString = executeScript(command);
         System.out.println("Response String received: " + responseString);
