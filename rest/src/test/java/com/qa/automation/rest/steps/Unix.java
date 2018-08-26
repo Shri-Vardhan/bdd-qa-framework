@@ -78,7 +78,11 @@ public class Unix {
 
         log.info("Command executed: " + command);
         String responseString = runUnixCommandAndReturnFirstLine(command);
-        System.out.println("Response String received: " + responseString);
+        System.out.println("\n\n Begining of Response\n\n");
+
+        System.out.println(responseString);
+
+        System.out.println("\n\n End Of Response\n\n ");
     }
 
     public String runUnixCommandAndReturnFirstLine(String command)
