@@ -69,7 +69,6 @@ public class Unix {
     // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
     @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
     public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-
         /*
         String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
         Response String received:        ssh: Could not resolve hostname 192.168.0.53ls: Name or service not known
@@ -78,9 +77,71 @@ public class Unix {
         String command = "ssh " + userName + "@" + serverIP + " pwd";
 
         log.info("Command executed: " + command);
-        String responseString = executeScript(command);
+        String responseString = runUnixCommandAndReturnFirstLine(command);
         System.out.println("Response String received: " + responseString);
     }
+
+    public String runUnixCommandAndReturnFirstLine(String command)
+            throws AutomationTestException {
+        return runUnixCommandAndReturnFirstLine(command,-1);
+    }
+
+
+    public String runUnixCommandAndReturnFirstLine(String command,int waitTimeInMins)
+            throws AutomationTestException {
+        try {
+            log.info(String.format("Command to execute : '%s'", command));
+            Process p = Runtime.getRuntime().exec(command);
+            if(waitTimeInMins == -1){
+                p.waitFor();
+            }else{
+                p.waitFor(waitTimeInMins, TimeUnit.MINUTES);
+            }
+            int status = p.exitValue();
+            log.info(String.format("Executed command status : '%s' ",((status==0) ? "Success":"Fail")));
+            if(status != 0){
+                return null;
+            }
+            BufferedReader buf = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String readLine = buf.readLine();
+            buf.close();
+            p.destroy();
+            log.info(String.format("Returned first line: '%s'", readLine));
+            return readLine;
+        } catch (Exception e) {
+            log.error("Exception : ", e.getMessage());
+            throw new AutomationTestException(
+                    String.format("Exception '%s' raised in '%s' method in %s class", e.getMessage(), new Object() {
+                    }.getClass().getEnclosingMethod().getName(), new Object() {
+                    }.getClass().getEnclosingClass().getName()));
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     public String executeScript(String postScriptCommand) {
