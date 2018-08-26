@@ -73,8 +73,15 @@ public class Unix {
         String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
         Response String received:        ssh: Could not resolve hostname 192.168.0.53ls: Name or service not known
         */
+// Valid Commands
+        //String command = "ssh " + userName + "@" + serverIP + " pwd";
+        String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
 
-        String command = "ssh " + userName + "@" + serverIP + " pwd";
+// InValid Commands (Syntax error in command)
+        //String command = "ssh " + userName + "@" + serverIP + " pwd";
+
+
+
 
         log.info("Command executed: " + command);
         String responseString = executeScript(command);
