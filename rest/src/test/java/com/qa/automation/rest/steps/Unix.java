@@ -14,12 +14,18 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute sh command on Jenkin slave machine$")
     public void executeShCommandOnUnixMachine() {
-        //String command = "ls -l";
         String command = "ls -l";
         String s = unixExecuteScript(command);
 
         command = "pwd";
         s = unixExecuteScript(command);
+
+        command = "ls -l ~/";
+        s = unixExecuteScript(command);
+
+        command = "ls -l /home/chandra/";
+        s = unixExecuteScript(command);
+
 
         log.info("*********** Responce : ---------->" + s);
 
@@ -39,7 +45,6 @@ public class Unix {
                 log.info("Line --> " + line);
             }
 
-
             if (result.toString().equals("fail")) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
                 while ((line = errorReader.readLine()) != null) {
@@ -48,7 +53,6 @@ public class Unix {
                 }
             }
             p.waitFor();
-            //p.destroy();
 
         } catch (Exception e) {
             log.info("Error running command: " + postScriptCommand);
