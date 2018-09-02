@@ -65,7 +65,7 @@ public class ScenarioStep {
 
     @After
     public void teardown(Scenario scenario) {
-        if (!scenario.isFailed()) {
+        if (scenario.isFailed()) {
             try {
                 TakesScreenshot ts = (TakesScreenshot) driver;
                 File source = ts.getScreenshotAs(OutputType.FILE);
@@ -76,7 +76,7 @@ public class ScenarioStep {
             }
         }
 
-        if (!scenario.isFailed()) {
+        if (scenario.isFailed()) {
             try {
                 System.out.println("Scenario FAILED... screen shot taken");
                 scenario.write(driver.getCurrentUrl());
