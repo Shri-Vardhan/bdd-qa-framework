@@ -18,6 +18,9 @@ public class Unix {
         String command = "ls -l";
         String s = unixExecuteScript(command);
 
+        command = "pwd";
+        s = unixExecuteScript(command);
+
         log.info("*********** Responce : ---------->" + s);
 /*        int statusCode = executeUnixCommand(command);
         log.info("Status code received : " + statusCode);
