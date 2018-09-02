@@ -14,8 +14,9 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute command \"([^\"]*)\" on Jenkin slave machine$")
     public void executeUnixCommand(String command) {
+        log.info("\nCommand executed on the server {}", command);
         String response = executeCommand(command);
-        log.info("\n\n\n Response received : " + response);
+        log.info("Response received \n" + response);
     }
 
     public String executeCommand(String command) {
@@ -23,8 +24,6 @@ public class Unix {
         String line;
         StringBuilder result = new StringBuilder();
         String response = "";
-        log.info("Command executed on the server {}", command);
-        log.info("Response received from the server....");
 
         try {
             Process p = Runtime.getRuntime().exec(command);
