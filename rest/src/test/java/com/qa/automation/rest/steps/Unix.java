@@ -15,18 +15,7 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute command \"([^\"]*)\" on Jenkin slave machine$")
     public void executeUnixCommand(String command) {
-        //String command = "ls -l";
         String s = executeCommand(command);
-
-        //command = "pwd";
-        s = executeCommand(command);
-
-        //command = "ls -l ~/";
-        s = executeCommand(command);
-
-        //command = "ls -l /home/chandra/";
-        s = executeCommand(command);
-
         log.info("*********** Responce : ---------->" + s);
     }
 
