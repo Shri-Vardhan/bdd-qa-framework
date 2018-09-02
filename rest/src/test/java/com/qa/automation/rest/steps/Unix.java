@@ -23,6 +23,8 @@ public class Unix {
         int exitCode = 1;
         String line;
         StringBuilder result = new StringBuilder();
+        log.info("Command executed on the server {}", command);
+        log.info("Response received from the server....");
 
         try {
             Process p = Runtime.getRuntime().exec(command);
@@ -44,7 +46,7 @@ public class Unix {
             p.waitFor();
 
         } catch (Exception e) {
-            log.info("Error running command: " + command);
+            log.info("Error executing command: " + command);
         }
         return result.toString();
     }
