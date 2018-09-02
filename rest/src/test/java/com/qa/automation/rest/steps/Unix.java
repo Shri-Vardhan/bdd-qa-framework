@@ -14,21 +14,15 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute command \"([^\"]*)\" on Jenkin slave machine$")
     public void executeUnixCommand(String command) {
-        StringBuilder sb=new StringBuilder();
-        StringBuilder stringBuilder = executeCommand(command);
-        log.info("String Builder ---->");
-        for (int i = 0; i < stringBuilder.length(); i++) {
-            log.info(stringBuilder.substring(i));
-
-        }
-
-
+        String response = executeCommand(command);
+        log.info("\n\n\n Response received : " + response);
     }
 
-    public StringBuilder executeCommand(String command) {
+    public String executeCommand(String command) {
         int exitCode = 1;
         String line;
         StringBuilder result = new StringBuilder();
+        String response = "";
         log.info("Command executed on the server {}", command);
         log.info("Response received from the server....");
 
@@ -39,14 +33,16 @@ public class Unix {
             while ((line = inputReader.readLine()) != null) {
                 exitCode = 0;
                 result = new StringBuilder("\n").append(line);
-                log.info("{}",result);
+                response = response + result;
+                log.info("{}", result);
             }
 
             if (exitCode == 1) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
                 while ((line = errorReader.readLine()) != null) {
                     result = new StringBuilder("\n").append(line);
-                    log.info("{}",result);
+                    response = response + result;
+                    log.info("{}", result);
                 }
             }
             p.waitFor();
@@ -54,7 +50,7 @@ public class Unix {
         } catch (Exception e) {
             log.info("Error executing command: " + command);
         }
-        return result;
+        return response;
     }
 
 
