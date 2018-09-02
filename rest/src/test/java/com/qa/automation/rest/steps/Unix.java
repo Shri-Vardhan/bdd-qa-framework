@@ -1,5 +1,6 @@
 package com.qa.automation.rest.steps;
 
+import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
 
@@ -12,27 +13,25 @@ import java.util.concurrent.TimeUnit;
 public class Unix {
 
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
-    @Then("^execute sh command on Jenkin slave machine$")
-    public void executeShCommandOnUnixMachine() {
-        String command = "ls -l";
-        String s = unixExecuteScript(command);
+    @Then("^execute command \"([^\"]*)\" on Jenkin slave machine$")
+    public void executeUnixCommand(String command) {
+        //String command = "ls -l";
+        String s = executeCommand(command);
 
-        command = "pwd";
-        s = unixExecuteScript(command);
+        //command = "pwd";
+        s = executeCommand(command);
 
-        command = "ls -l ~/";
-        s = unixExecuteScript(command);
+        //command = "ls -l ~/";
+        s = executeCommand(command);
 
-        command = "ls -l /home/chandra/";
-        s = unixExecuteScript(command);
-
+        //command = "ls -l /home/chandra/";
+        s = executeCommand(command);
 
         log.info("*********** Responce : ---------->" + s);
-
     }
 
 
-    public String unixExecuteScript(String postScriptCommand) {
+    public String executeCommand(String postScriptCommand) {
         StringBuilder result = new StringBuilder("fail");
 
         try {
@@ -61,11 +60,11 @@ public class Unix {
     }
 
 
-    private int executeUnixCommand(String command) {
-        return executeUnixCommand(command, -1);
+    private int OLDexecuteUnixCommand(String command) {
+        return OLDexecuteUnixCommand(command, -1);
     }
 
-    private int executeUnixCommand(String command, int waitTimeInMins) {
+    private int OLDexecuteUnixCommand(String command, int waitTimeInMins) {
         try {
             Process p = Runtime.getRuntime().exec(command);
             if (waitTimeInMins == -1) {
@@ -193,6 +192,7 @@ public class Unix {
         }
         return result.toString();
     }
+
 
 
     public class AutomationTestException extends Exception {

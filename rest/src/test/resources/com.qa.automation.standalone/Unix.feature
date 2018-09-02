@@ -3,7 +3,11 @@ Feature: Feature to test scenarios on Linux machine
 
   @JenkinSlave
   Scenario: Working on Jenkin Salve (unix machine)s
-    Then execute sh command on Jenkin slave machine
+    Then execute command "ls -l" on Jenkin slave machine
+    Then execute command "pwd" on Jenkin slave machine
+    Then execute command "ls -l ~/" on Jenkin slave machine
+    Then execute command "ls -l /home/chandra/" on Jenkin slave machine
+
 
 ##  @JenkinServer
  # Scenario: Working on Jenkin Salve (unix machine)s
