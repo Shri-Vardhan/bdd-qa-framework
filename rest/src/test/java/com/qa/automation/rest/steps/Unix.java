@@ -19,8 +19,36 @@ public class Unix {
         log.info("*********** Responce : ---------->" + s);
     }
 
+    public String executeCommand(String command) {
+        int exitCode = 1;
+        String line;
+        StringBuilder result = new StringBuilder();
 
-    public String executeCommand(String postScriptCommand) {
+        try {
+            Process p = Runtime.getRuntime().exec(command);
+
+            BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            while ((line = inputReader.readLine()) != null) {
+                exitCode = 0;
+                result = new StringBuilder("\n").append(line);
+            }
+
+            if (exitCode == 1) {
+                BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
+                while ((line = errorReader.readLine()) != null) {
+                    result = new StringBuilder("\n").append(line);
+                }
+            }
+            p.waitFor();
+
+        } catch (Exception e) {
+            log.info("Error running command: " + command);
+        }
+        return result.toString();
+    }
+
+
+    public String backup_executeCommand(String postScriptCommand) {
         StringBuilder result = new StringBuilder("fail");
 
         try {
@@ -181,7 +209,6 @@ public class Unix {
         }
         return result.toString();
     }
-
 
 
     public class AutomationTestException extends Exception {
