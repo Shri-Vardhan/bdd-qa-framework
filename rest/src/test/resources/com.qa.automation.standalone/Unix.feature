@@ -7,7 +7,7 @@ Feature: Feature to test scenarios on Linux machine
     Then execute command "pwd" on Jenkin slave machine
     Then execute command "ls -l ~/" on Jenkin slave machine
     Then execute command "ls -l /home/chandra/" on Jenkin slave machine
-    Then execute command "mkdir jenkin /home/chandra/" on Jenkin slave machine
+    Then execute command "mkdir deleteNow /home/chandra/" on Jenkin slave machine
 
 
 ##  @JenkinServer
