@@ -1,6 +1,5 @@
 package com.qa.automation.rest.steps;
 
-import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
 
@@ -15,11 +14,18 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute command \"([^\"]*)\" on Jenkin slave machine$")
     public void executeUnixCommand(String command) {
-        String s = executeCommand(command);
-        log.info("*********** Responce : ---------->" + s);
+        StringBuilder sb=new StringBuilder();
+        StringBuilder stringBuilder = executeCommand(command);
+        log.info("String Builder ---->");
+        for (int i = 0; i < stringBuilder.length(); i++) {
+            log.info(stringBuilder.substring(i));
+
+        }
+
+
     }
 
-    public String executeCommand(String command) {
+    public StringBuilder executeCommand(String command) {
         int exitCode = 1;
         String line;
         StringBuilder result = new StringBuilder();
@@ -48,7 +54,7 @@ public class Unix {
         } catch (Exception e) {
             log.info("Error executing command: " + command);
         }
-        return result.toString();
+        return result;
     }
 
 
