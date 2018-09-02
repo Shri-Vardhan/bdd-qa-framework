@@ -50,6 +50,7 @@ public class Unix {
                 log.info("Line --> " + line);
             }
 
+
             if (result.toString().equals("fail")) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
                 while ((line = errorReader.readLine()) != null) {
