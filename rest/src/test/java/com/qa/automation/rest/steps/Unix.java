@@ -15,9 +15,10 @@ public class Unix {
     @Then("^execute sh command on Jenkin slave machine$")
     public void executeShCommandOnUnixMachine() {
         //String command = "ls -l";
-        String command = "ls-l";
+        String command = "ls -l";
         String s = unixExecuteScript(command);
-        System.out.println("*********** Responce : ---------->" + s);
+
+        log.info("*********** Responce : ---------->" + s);
 /*        int statusCode = executeUnixCommand(command);
         log.info("Status code received : " + statusCode);
         if (statusCode != 0) {
