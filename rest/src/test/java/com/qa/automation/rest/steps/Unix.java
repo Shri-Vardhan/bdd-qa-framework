@@ -41,12 +41,15 @@ public class Unix {
             String line;
             while ((line = inputReader.readLine()) != null) {
                 result = new StringBuilder("success");
+                log.info("Line --> " + line);
             }
+
 
             if (result.toString().equals("fail")) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
                 while ((line = errorReader.readLine()) != null) {
                     result = new StringBuilder("\n").append(line);
+                    log.info("Line --> " + line);
                 }
             }
             p.waitFor();
