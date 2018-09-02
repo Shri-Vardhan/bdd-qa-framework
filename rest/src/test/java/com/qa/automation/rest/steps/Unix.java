@@ -40,9 +40,6 @@ public class Unix {
         try {
             Process p = Runtime.getRuntime().exec(postScriptCommand);
 
-            int exitValue = p.exitValue();
-            log.info("Commad  exit value = {}", exitValue);
-
             BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
             while ((line = inputReader.readLine()) != null) {
