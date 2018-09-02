@@ -2,6 +2,7 @@ package com.qa.automation.rest.steps;
 
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -15,7 +16,7 @@ public class Unix {
     public void executeShCommandOnUnixMachine() {
         String command = "ls -l";
         int statusCode = executeUnixCommand(command);
-
+        log.info("Status code received : " + statusCode);
         if (statusCode != 0) {
             log.info("************** Command Not executed **********");
             System.out.println("Simple sh command executed sucessfully");
@@ -82,9 +83,7 @@ public class Unix {
         //String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
 
 // InValid Commands (Syntax error in command)
-       // String command = "ssh " + userName + "@" + serverIP + "pwd";
-
-
+        // String command = "ssh " + userName + "@" + serverIP + "pwd";
 
 
         log.info("Command executed: " + command);
@@ -98,23 +97,23 @@ public class Unix {
 
     public String runUnixCommandAndReturnFirstLine(String command)
             throws AutomationTestException {
-        return runUnixCommandAndReturnFirstLine(command,-1);
+        return runUnixCommandAndReturnFirstLine(command, -1);
     }
 
 
-    public String runUnixCommandAndReturnFirstLine(String command,int waitTimeInMins)
+    public String runUnixCommandAndReturnFirstLine(String command, int waitTimeInMins)
             throws AutomationTestException {
         try {
             log.info(String.format("Command to execute : '%s'", command));
             Process p = Runtime.getRuntime().exec(command);
-            if(waitTimeInMins == -1){
+            if (waitTimeInMins == -1) {
                 p.waitFor();
-            }else{
+            } else {
                 p.waitFor(waitTimeInMins, TimeUnit.MINUTES);
             }
             int status = p.exitValue();
-            log.info(String.format("Executed command status : '%s' ",((status==0) ? "Success":"Fail")));
-            if(status != 0){
+            log.info(String.format("Executed command status : '%s' ", ((status == 0) ? "Success" : "Fail")));
+            if (status != 0) {
                 return null;
             }
             BufferedReader buf = new BufferedReader(new InputStreamReader(p.getInputStream()));
@@ -131,32 +130,6 @@ public class Unix {
                     }.getClass().getEnclosingClass().getName()));
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
     public String executeScript(String postScriptCommand) {
