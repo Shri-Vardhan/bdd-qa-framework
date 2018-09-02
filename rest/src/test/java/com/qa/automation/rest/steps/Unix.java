@@ -31,14 +31,14 @@ public class Unix {
             while ((line = inputReader.readLine()) != null) {
                 exitCode = 0;
                 result = new StringBuilder("\n").append(line);
-                log.info("",result);
+                log.info("{}",result);
             }
 
             if (exitCode == 1) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
                 while ((line = errorReader.readLine()) != null) {
                     result = new StringBuilder("\n").append(line);
-                    log.info("",result);
+                    log.info("{}",result);
                 }
             }
             p.waitFor();
