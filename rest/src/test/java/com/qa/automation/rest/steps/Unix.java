@@ -22,15 +22,7 @@ public class Unix {
         s = unixExecuteScript(command);
 
         log.info("*********** Responce : ---------->" + s);
-/*        int statusCode = executeUnixCommand(command);
-        log.info("Status code received : " + statusCode);
-        if (statusCode != 0) {
-            log.info("************** Command Not executed **********");
-            System.out.println("Simple sh command executed sucessfully");
-        } else {
-            log.info("********* Command executed sucessfully ***********");
-            System.out.println("Simple sh command failed execution");
-        }*/
+
     }
 
 
@@ -39,6 +31,7 @@ public class Unix {
 
         try {
             Process p = Runtime.getRuntime().exec(postScriptCommand);
+            log.info("Exit value received {}",p.exitValue());
 
             BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
@@ -59,7 +52,7 @@ public class Unix {
             //p.destroy();
 
         } catch (Exception e) {
-            System.out.println("Error running command: " + postScriptCommand);
+            log.info("Error running command: " + postScriptCommand);
         }
         return result.toString();
     }
