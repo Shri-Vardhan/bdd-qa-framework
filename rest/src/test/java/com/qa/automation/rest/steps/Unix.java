@@ -16,7 +16,9 @@ public class Unix {
     public void executeShCommandOnUnixMachine() {
         //String command = "ls -l";
         String command = "ls-l";
-        int statusCode = executeUnixCommand(command);
+        String s = unixExecuteScript(command);
+        System.out.println("*********** Responce : ---------->" + s);
+/*        int statusCode = executeUnixCommand(command);
         log.info("Status code received : " + statusCode);
         if (statusCode != 0) {
             log.info("************** Command Not executed **********");
@@ -24,8 +26,37 @@ public class Unix {
         } else {
             log.info("********* Command executed sucessfully ***********");
             System.out.println("Simple sh command failed execution");
-        }
+        }*/
     }
+
+
+    public String unixExecuteScript(String postScriptCommand) {
+        StringBuilder result = new StringBuilder("fail");
+
+        try {
+            Process p = Runtime.getRuntime().exec(postScriptCommand);
+
+            BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String line;
+            while ((line = inputReader.readLine()) != null) {
+                result = new StringBuilder("success");
+            }
+
+            if (result.toString().equals("fail")) {
+                BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
+                while ((line = errorReader.readLine()) != null) {
+                    result = new StringBuilder("\n").append(line);
+                }
+            }
+            p.waitFor();
+            //p.destroy();
+
+        } catch (Exception e) {
+            System.out.println("Error running command: " + postScriptCommand);
+        }
+        return result.toString();
+    }
+
 
     private int executeUnixCommand(String command) {
         return executeUnixCommand(command, -1);
