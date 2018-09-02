@@ -14,7 +14,8 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute sh command on Jenkin slave machine$")
     public void executeShCommandOnUnixMachine() {
-        String command = "ls -l";
+        //String command = "ls -l";
+        String command = "ls-l";
         int statusCode = executeUnixCommand(command);
         log.info("Status code received : " + statusCode);
         if (statusCode != 0) {
