@@ -31,7 +31,6 @@ public class Unix {
 
         try {
             Process p = Runtime.getRuntime().exec(postScriptCommand);
-            log.info("Exit value received {}",p.exitValue());
 
             BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
