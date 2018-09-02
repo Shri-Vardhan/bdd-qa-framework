@@ -34,7 +34,6 @@ public class Unix {
                 exitCode = 0;
                 result = new StringBuilder("\n").append(line);
                 response = response + result;
-                log.info("{}", result);
             }
 
             if (exitCode == 1) {
@@ -42,7 +41,6 @@ public class Unix {
                 while ((line = errorReader.readLine()) != null) {
                     result = new StringBuilder("\n").append(line);
                     response = response + result;
-                    log.info("{}", result);
                 }
             }
             p.waitFor();
