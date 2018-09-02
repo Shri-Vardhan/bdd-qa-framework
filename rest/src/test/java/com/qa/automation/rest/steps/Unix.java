@@ -13,12 +13,14 @@ public class Unix {
     // Execute sh command on Jenkin slave (Unix) to check if "/home" folder exists
     @Then("^execute sh command on Jenkin slave machine$")
     public void executeShCommandOnUnixMachine() {
-        String command = "ls -ld /home";
+        String command = "ls -l";
         int statusCode = executeUnixCommand(command);
 
         if (statusCode != 0) {
+            log.info("************** Command Not executed **********");
             System.out.println("Simple sh command executed sucessfully");
         } else {
+            log.info("********* Command executed sucessfully ***********");
             System.out.println("Simple sh command failed execution");
         }
     }
@@ -44,6 +46,7 @@ public class Unix {
                 }
             }
             int status = p.exitValue();
+
             if (status != 0) {
                 log.info("\n\n Failed executing shell command");
             }
