@@ -40,13 +40,15 @@ public class Unix {
         try {
             Process p = Runtime.getRuntime().exec(postScriptCommand);
 
+            int exitValue = p.exitValue();
+            log.info("Commad  exit value = {}", exitValue);
+
             BufferedReader inputReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
             while ((line = inputReader.readLine()) != null) {
                 result = new StringBuilder("success");
                 log.info("Line --> " + line);
             }
-
 
             if (result.toString().equals("fail")) {
                 BufferedReader errorReader = new BufferedReader(new InputStreamReader(p.getErrorStream()));
