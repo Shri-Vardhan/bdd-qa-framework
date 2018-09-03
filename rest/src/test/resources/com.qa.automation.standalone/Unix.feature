@@ -10,7 +10,7 @@ Feature: Feature to test scenarios on Linux machine
     Then execute command "mkdir /home/chandra/deleteNow" on Jenkin slave machine
 
     # Copy file from repository to home directory
-    Then execute command "cp /src/test/resources/files/unix_tutorial_01.pdf /home/chandra/" on Jenkin slave machine
+    Then execute command "cp src/test/resources/files/unix_tutorial_01.pdf /home/chandra/" on Jenkin slave machine
 
 
 
