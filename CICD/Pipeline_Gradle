@@ -2,4 +2,6 @@ node('Ubuntu'){
 resultsHTMLFile = 'Result.html'
 
 echo "Build number"
+echo "${env.BUILD_NUMBER}"
+sh "rm ${env.WORKSPACE}/* -fr"
 }
