@@ -1,8 +1,8 @@
 @Unix
 Feature: Feature to test scenarios on Linux machine
 
- # @JenkinSlave
-  Scenario: Working on Jenkin Salve (unix machine)s
+  @JenkinSlave
+  Scenario: Execute command on Jenkin Salve (unix machine)
     Then execute command "ls -l" on Jenkin slave machine
     Then execute command "pwd" on Jenkin slave machine
     Then execute command "ls -l ~/" on Jenkin slave machine
@@ -10,11 +10,8 @@ Feature: Feature to test scenarios on Linux machine
     Then execute command "mkdir /home/chandra/deleteNow" on Jenkin slave machine
 
 
-  @JenkinSlave
-  Scenario: Working on Jenkin Salve (unix machine)s
-    Then Check if user "chandra" had access to server "192.168.0.53"
+#  @JenkinSlave
+#  Scenario: Working on Jenkin Salve (unix machine)s
+#    Then Check if user "chandra" had access to server "192.168.0.53"
 
-  #@CloudServer
-  #Scenario: Working on Jenkin Salve (unix machine)s
-    #Then Check if user "chandra" can access sever "aws.com" from jenkins node
-    #Then Check if user "chandra" had access to folder "/home/chandra/" on server "192.168.1.96"
+
