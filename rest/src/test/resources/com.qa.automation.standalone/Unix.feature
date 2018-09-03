@@ -10,8 +10,9 @@ Feature: Feature to test scenarios on Linux machine
     Then execute command "mkdir /home/chandra/deleteNow" on Jenkin slave machine
 
     # Copy file from repository to home directory
-    Then execute command "cp pom.xml ~/" on Jenkin slave machine
-    Then execute command "cp pom.xml /home/chandra/" on Jenkin slave machine
+    Then execute command "cp /src/test/resources/files/pom.xmlunix_tutorial 01.pdf /home/chandra/" on Jenkin slave machine
+
+
 
 
 #  @JenkinSlave
