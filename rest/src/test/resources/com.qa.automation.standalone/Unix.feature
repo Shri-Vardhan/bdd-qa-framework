@@ -12,6 +12,9 @@ Feature: Feature to test scenarios on Linux machine
     # Copy file from repository to home directory
     Then execute command "cp src/test/resources/files/unix_tutorial_01.pdf /home/chandra/" on Jenkin slave machine
 
+    # Excute a shell script stored in the repository
+    Then execute command "sh src/test/resources/scripts/arthimaticOperations.sh" on Jenkin slave machine
+
 
 
 
