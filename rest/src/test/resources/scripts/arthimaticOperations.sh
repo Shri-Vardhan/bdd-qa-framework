@@ -20,3 +20,6 @@ if [ $a != $b ]
 then
         echo "$a is not equal to $b"
 fi
+
+
+echo "Branch Name "${BRANCH_NAME}
