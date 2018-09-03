@@ -1,0 +1,5 @@
+node('Ubuntu'){
+resultsHTMLFile = 'Result.html'
+
+echo "Build number"
+}
