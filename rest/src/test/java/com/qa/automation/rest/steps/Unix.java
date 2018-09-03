@@ -2,7 +2,6 @@ package com.qa.automation.rest.steps;
 
 import cucumber.api.java.en.Then;
 import lombok.extern.slf4j.Slf4j;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -18,6 +17,41 @@ public class Unix {
         String response = executeCommand(command);
         log.info("Response received \n " + response);
     }
+
+
+
+    // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
+    @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
+    public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
+        String command = "ssh " + userName + "@" + serverIP + " ls -l";
+        log.info("Command executed on the server {}", command);
+        String response = executeCommand(command);
+        log.info("Response received \n " + response);
+
+
+
+
+       // Response String received:        ssh: Could not resolve hostname 192.168.0.53ls: Name or service not known
+// Valid Commands
+       // String command = "ssh " + userName + "@" + serverIP;
+        //String command = "ssh " + userName + "@" + serverIP + " pwd";
+        //String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
+
+// InValid Commands (Syntax error in command)
+        // String command = "ssh " + userName + "@" + serverIP + "pwd";
+
+
+        log.info("Command executed: " + command);
+        String responseString = executeScript(command);
+        System.out.println("\n\n Begining of Response\n\n");
+
+        System.out.println(responseString);
+
+        System.out.println("\n\n End Of Response\n\n ");
+    }
+
+
+
 
     public String executeCommand(String command) {
         int exitCode = 1;
@@ -124,30 +158,7 @@ public class Unix {
     }
 
 
-    // Ssh is setup on jenkin server (Install SSH agent plugin for this feature)
-    @Then("^Check if user \"([^\"]*)\" had access to server \"([^\"]*)\"$")
-    public void checkIfUserHadAccessToAServer(String userName, String serverIP) throws AutomationTestException {
-        /*
-        String command = "ssh " + userName + "@" + serverIP + "ls -ld /home/chandra";
-        Response String received:        ssh: Could not resolve hostname 192.168.0.53ls: Name or service not known
-        */
-// Valid Commands
-        String command = "ssh " + userName + "@" + serverIP;
-        //String command = "ssh " + userName + "@" + serverIP + " pwd";
-        //String command = "ssh " + userName + "@" + serverIP + " ls -ld /home/chandra";
 
-// InValid Commands (Syntax error in command)
-        // String command = "ssh " + userName + "@" + serverIP + "pwd";
-
-
-        log.info("Command executed: " + command);
-        String responseString = executeScript(command);
-        System.out.println("\n\n Begining of Response\n\n");
-
-        System.out.println(responseString);
-
-        System.out.println("\n\n End Of Response\n\n ");
-    }
 
     public String runUnixCommandAndReturnFirstLine(String command)
             throws AutomationTestException {
