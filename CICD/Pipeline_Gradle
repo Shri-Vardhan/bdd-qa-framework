@@ -6,6 +6,11 @@ echo "${env.BUILD_NUMBER}"
 sh "rm ${env.WORKSPACE}/* -fr"
 
 downloadPRSE();
+
+
+if ("${env.JOB_NAME}" == " BDD_QA_FRAMEWORK"){
+echo "Job name match " ${env.JOB_NAME}
+}
 }
 
 def downloadPRSE(){
