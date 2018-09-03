@@ -1,7 +1,7 @@
 @Unix
 Feature: Feature to test scenarios on Linux machine
 
-  @JenkinSlave
+ # @JenkinSlave
   Scenario: Working on Jenkin Salve (unix machine)s
     Then execute command "ls -l" on Jenkin slave machine
     Then execute command "pwd" on Jenkin slave machine
@@ -10,7 +10,7 @@ Feature: Feature to test scenarios on Linux machine
     Then execute command "mkdir /home/chandra/deleteNow" on Jenkin slave machine
 
 
-##  @JenkinServer
+  @JenkinSlave
   Scenario: Working on Jenkin Salve (unix machine)s
     Then Check if user "chandra" had access to server "192.168.0.53"
 
