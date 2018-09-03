@@ -1,6 +1,8 @@
 node('Ubuntu'){
 resultsHTMLFile = 'Result.html'
 
+
+try{
 echo "Build number"
 echo "${env.BUILD_NUMBER}"
 sh "rm ${env.WORKSPACE}/* -fr"
@@ -12,7 +14,9 @@ if ("${env.JOB_NAME}" == "BDD_QA_FRAMEWORK"){
 echo "Job name match " ${env.JOB_NAME}
 }
 }
+} catch(all){
 
+}
 def downloadPRSE(){
 
 echo "Message from download method"
