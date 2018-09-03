@@ -14,6 +14,7 @@ Feature: Feature to test scenarios on Linux machine
 
     # Excute a shell script stored in the repository
     Then execute command "sh src/test/resources/scripts/arthimaticOperations.sh" on Jenkin slave machine
+    Then execute command "sh src/test/resources/scripts/PrintJenkinEnvironmentVariables.sh" on Jenkin slave machine
 
 
 
