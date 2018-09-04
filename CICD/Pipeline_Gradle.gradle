@@ -1,22 +1,31 @@
+import java.text.SimpleDateFormat
+
 node('Ubuntu') {
     def resultDetails = ""
 
     resultsHTMLFile = 'Result.html'
-    echo "Build number"
-    echo "${env.BUILD_NUMBER}"
-    sh "rm ${env.WORKSPACE}/* -fr"
-    downloadPRSE();
-
-    echo "Reading file..."
 
     try {
-        def fileContent = readFile('./fileResources/regression.csv')
+        echo "Build number"
+        echo "${env.BUILD_NUMBER}"
+        sh "rm ${env.WORKSPACE}/* -fr"
+        downloadPRSE();
+
+        echo "Reading file..."
+
+
+        def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
         def splitContent = fileContent.split('\n')
+
     } catch (all) {
         echo "Current build failed"
+
+
     } finally {
         echo "Message from finally block"
     }
+
+
 
 }
 
