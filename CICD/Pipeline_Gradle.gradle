@@ -9,8 +9,15 @@ node('Ubuntu') {
 
     echo "Reading file..."
 
-    def fileContent = readFile('./fileResources/regression.csv')
-    def splitContent = fileContent.split('\n')
+    try {
+        def fileContent = readFile('./fileResources/regression.csv')
+        def splitContent = fileContent.split('\n')
+    } catch (all) {
+        echo "Current build failed"
+    } finally {
+        echo "Message from finally block"
+    }
+
 }
 
 def downloadPRSE() {
