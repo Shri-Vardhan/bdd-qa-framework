@@ -7,6 +7,7 @@ node('Ubuntu') {
     sh "rm ${env.WORKSPACE}/* -fr"
     downloadPRSE();
 
+    echo "Reading file..."
 
     def fileContent = readFile('./fileResources/regression.csv')
     def splitContent = fileContent.split('\n')
