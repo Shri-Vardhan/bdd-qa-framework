@@ -21,8 +21,11 @@ node('Ubuntu') {
         echo "Reading regression.csv file..."
         //def fileContent = readFile('./fileResources/regression.csv')
         //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
-        readFile('./regression.csv')
+       // readFile('./regression.csv')
        // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
+
+        env.WORKSPACE = pwd()
+        def version = readFile "${env.WORKSPACE}/regression.csv"
 
 
         echo "File read"
