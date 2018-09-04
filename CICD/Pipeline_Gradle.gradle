@@ -17,7 +17,6 @@ node('Ubuntu') {
     downloadPRSE();
 
 
-    try {
         echo "Reading regression.csv file..."
         //def fileContent = readFile('./fileResources/regression.csv')
         //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
@@ -41,14 +40,6 @@ node('Ubuntu') {
 
 
         echo "File read"
-
-    } catch (all) {
-        echo "Current build failed"
-
-
-    } finally {
-        echo "Message from finally block"
-    }
 
 
 }
