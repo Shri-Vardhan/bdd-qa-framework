@@ -5,7 +5,7 @@ node('Ubuntu') {
 
     resultsHTMLFile = 'Result.html'
 
-    try {
+
         echo "Build number... ${env.BUILD_NUMBER}"
 
 
@@ -16,7 +16,7 @@ node('Ubuntu') {
         echo "Calling method downloadPRSE..."
         downloadPRSE();
 
-
+    try {
         echo "Reading regression.csv file..."
         def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
         def splitContent = fileContent.split('\n')
