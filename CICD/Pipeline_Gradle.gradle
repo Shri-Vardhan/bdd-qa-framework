@@ -23,16 +23,16 @@ node('Ubuntu') {
         //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
        // readFile('./regression.csv')
        // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
+        def matcher = readFile('pom.xml')
 
-        env.WORKSPACE = pwd()
+/*        env.WORKSPACE = pwd()
         echo "workspace = ${env.WORKSPACE}"
        // def version = readFile "${env.WORKSPACE}/test.txt"
         readFile('./test.txt')
 
 
-
+*/
         echo "File read"
-
 
     } catch (all) {
         echo "Current build failed"
