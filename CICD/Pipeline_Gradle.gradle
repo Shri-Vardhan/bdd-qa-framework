@@ -17,19 +17,10 @@ node('Ubuntu') {
     downloadPRSE();
 
 
-
-    File file = new File("./fileResources/regression.csv")
-    def lines = file.readLines()
-    println "${file} has ${lines.size()} lines of text"
-    println "Here is the first line: ${lines[0]}"
-    println "Here is the last line: ${lines[lines.size() - 1]}"
-
-
-
     try {
         echo "Reading regression.csv file..."
         def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
-
+        echo "File read"
         def splitContent = fileContent.split('\n')
         def colHeading = splitContent[0].split(',')
         def initialiser = 1
