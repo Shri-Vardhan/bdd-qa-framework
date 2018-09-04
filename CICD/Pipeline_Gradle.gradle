@@ -22,14 +22,10 @@ node('Ubuntu') {
         //def fileContent = readFile('./fileResources/regression.csv')
         //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
         //readFile('./regression.csv')
-        def str = readFile file: './regression.csv', encoding : 'utf-8'
+        readFile file: './fileResources/regression.csv', encoding : 'utf-8'
 
 
         echo "File read"
-        def splitContent = fileContent.split('\n')
-        def colHeading = splitContent[0].split(',')
-        def initialiser = 1
-        def testTags = ""
 
 
     } catch (all) {
