@@ -6,26 +6,34 @@ node('Ubuntu') {
     resultsHTMLFile = 'Result.html'
 
 
-        echo "Build number... ${env.BUILD_NUMBER}"
+    echo "Build number... ${env.BUILD_NUMBER}"
 
 
-        echo "Clearing workspace... "
-        sh "rm ${env.WORKSPACE}/* -fr"
+    echo "Clearing workspace... "
+    sh "rm ${env.WORKSPACE}/* -fr"
 
 
-        echo "Calling method downloadPRSE..."
-        downloadPRSE();
+    echo "Calling method downloadPRSE..."
+    downloadPRSE();
 
 
+
+    File file = new File("/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv")
+    def lines = file.readLines()
+    println "${file} has ${lines.size()} lines of text"
+    println "Here is the first line: ${lines[0]}"
+    println "Here is the last line: ${lines[lines.size() - 1]}"
+
+
+
+    try {
         echo "Reading regression.csv file..."
         def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
 
-    try {
         def splitContent = fileContent.split('\n')
         def colHeading = splitContent[0].split(',')
         def initialiser = 1
         def testTags = ""
-
 
 
     } catch (all) {
@@ -35,7 +43,6 @@ node('Ubuntu') {
     } finally {
         echo "Message from finally block"
     }
-
 
 
 }
