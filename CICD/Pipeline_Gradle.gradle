@@ -6,6 +6,10 @@ node('Ubuntu') {
     echo "${env.BUILD_NUMBER}"
     sh "rm ${env.WORKSPACE}/* -fr"
     downloadPRSE();
+
+
+    def fileContent = readFile('./rest/src/test/resources/files/regression.csv')
+    def splitContent = fileContent.split('\n')
 }
 
 def downloadPRSE() {
