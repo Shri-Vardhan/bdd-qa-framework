@@ -23,15 +23,21 @@ node('Ubuntu') {
         //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
        // readFile('./regression.csv')
        // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
-        def matcher = readFile('pom.xml')
+        //def matcher = readFile('pom.xml')
 
 /*        env.WORKSPACE = pwd()
         echo "workspace = ${env.WORKSPACE}"
        // def version = readFile "${env.WORKSPACE}/test.txt"
         readFile('./test.txt')
-
-
 */
+
+        def props = readProperties  file:'/test.properties'
+        def Var1= props['Monday']
+        def Var2= props['Tuesday']
+        echo "Var1=${Var1}"
+        echo "Var2=${Var2}"
+
+
         echo "File read"
 
     } catch (all) {
