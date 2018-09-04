@@ -8,13 +8,16 @@ node('Ubuntu') {
     try {
         echo "Build number... ${env.BUILD_NUMBER}"
 
-        echo "Clearing workspace... "
 
+        echo "Clearing workspace... "
         sh "rm ${env.WORKSPACE}/* -fr"
+
+
+        echo "Calling method downloadPRSE..."
         downloadPRSE();
 
-        echo "Reading file..."
 
+        echo "Reading regression.csv file..."
         def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
         def splitContent = fileContent.split('\n')
         def colHeading = splitContent[0].split(',')
