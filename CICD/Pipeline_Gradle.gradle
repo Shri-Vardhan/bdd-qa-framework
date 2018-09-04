@@ -25,6 +25,7 @@ node('Ubuntu') {
        // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
 
         env.WORKSPACE = pwd()
+        echo "workspace = ${env.WORKSPACE}"
         def version = readFile "${env.WORKSPACE}/test.txt"
 
 
