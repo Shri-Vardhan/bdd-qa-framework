@@ -18,7 +18,7 @@ node('Ubuntu') {
 
 
 
-    File file = new File("/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv")
+    File file = new File("./fileResources/regression.csv")
     def lines = file.readLines()
     println "${file} has ${lines.size()} lines of text"
     println "Here is the first line: ${lines[0]}"
