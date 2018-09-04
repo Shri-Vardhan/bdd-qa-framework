@@ -16,9 +16,11 @@ node('Ubuntu') {
         echo "Calling method downloadPRSE..."
         downloadPRSE();
 
-    try {
+
         echo "Reading regression.csv file..."
         def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
+
+    try {
         def splitContent = fileContent.split('\n')
         def colHeading = splitContent[0].split(',')
         def initialiser = 1
