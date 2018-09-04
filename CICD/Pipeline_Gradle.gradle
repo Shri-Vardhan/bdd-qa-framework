@@ -8,7 +8,7 @@ node('Ubuntu') {
     downloadPRSE();
 
 
-    def fileContent = readFile('./regression.csv')
+    def fileContent = readFile('./fileResources/regression.csv')
     def splitContent = fileContent.split('\n')
 }
 
