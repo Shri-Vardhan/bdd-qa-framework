@@ -19,7 +19,7 @@ node('Ubuntu') {
 
     try {
         echo "Reading regression.csv file..."
-        def fileContent = readFile('/home/chandra/jenkins/workspace/BDD_QA_FRAMEWORK/fileResources/regression.csv')
+        def fileContent = readFile('./fileResources/regression.csv')
         echo "File read"
         def splitContent = fileContent.split('\n')
         def colHeading = splitContent[0].split(',')
