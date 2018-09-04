@@ -1,16 +1,13 @@
 node('Ubuntu') {
+    def resultDetails = ""
+
     resultsHTMLFile = 'Result.html'
-
-
     echo "Build number"
     echo "${env.BUILD_NUMBER}"
     sh "rm ${env.WORKSPACE}/* -fr"
-
     downloadPRSE();
-
 }
 
 def downloadPRSE() {
-
     echo "Message from download method"
 }
