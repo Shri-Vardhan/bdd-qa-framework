@@ -40,17 +40,6 @@ node('Ubuntu') {
         stage('post-build') {
             mysh("ls -la ${WORKSPACE}")
             echo "Finally block: Publisg reports here..."
-
-            publishHTML target: [
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: false,
-                    keepAll: true,
-                    reportDir: 'coverage',
-                    reportFiles: 'Result.html',
-                    reportName: 'RCov Report'
-            ]
-
-
         }
     }
 }
