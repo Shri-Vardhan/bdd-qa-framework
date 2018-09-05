@@ -37,7 +37,7 @@ node('Ubuntu') {
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
     } finally {
-        stage('Publish reports...') {
+        stage('post-build') {
             publishHTML target: [
                     allowMissing         : false,
                     alwaysLinkToLastBuild: false,
@@ -52,14 +52,14 @@ node('Ubuntu') {
 
 
 def downloadPRSEComponent() {
-    // Download PRSE network adapter
+    // Download PRSE component
     stage('Download PRSE component...') {
         echo 'Download PRSE component...'
     }
 }
 
 def startPRSEComponent() {
-    // Download PRSE network adapter
+    // Start PRSE component
     stage('Start PRSE component...') {
         echo 'Start PRSE component'
     }
