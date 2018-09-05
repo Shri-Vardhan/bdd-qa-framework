@@ -36,7 +36,7 @@ node('Ubuntu') {
 
     try {
         echo "Executing tests on Unix and Windows machines..."
-        testOnWindowsSalve();
+        //testOnWindowsSalve();
         testonUnixSlave();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
