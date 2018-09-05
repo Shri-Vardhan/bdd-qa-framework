@@ -21,16 +21,16 @@ node('Ubuntu') {
         println(j)
     }
 
-    echo "Testing String compare.."
-    if ("Chandra" == "Shekar") {
-        echo    "Strings dont match.."
+    echo "Comparing two strings..."
+    if ("Chandra" == "Chandra") {
+        echo    "Strings match match.."
     }
 
-    echo "If condition syntax..."
+    echo "Comparing two number..."
     a = 10;
     b = 12;
     if (a < b){
-        echo "a is less than b"
+        echo "a value is less than b"
     }
 
 }
