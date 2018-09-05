@@ -76,7 +76,7 @@ def testonUnixSlave() {
 def downloadRepositoryToUnixWorkSpace() {
     stage('Downloading repo to Unix workspace..') {
         echo 'Downloading repo to Unix workspace..'
-        sh "/opt/maven/bin/mvn clean compile -pl common,rest -Denv=pre-production"
+        sh "mvn clean compile -pl common,rest -Denv=pre-production"
     }
 }
 
