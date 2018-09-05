@@ -38,7 +38,7 @@ node('Ubuntu') {
         echo "Catch block section: Write send email logic here..."
     } finally {
         stage('post-build') {
-            echo ls -la ${WORKSPACE}\
+            sh "ls -la ${WORKSPACE}s"
             publishHTML target: [
                     allowMissing         : false,
                     alwaysLinkToLastBuild: false,
@@ -64,4 +64,9 @@ def startPRSEComponent() {
     stage('Start PRSE component...') {
         echo 'Start PRSE component'
     }
+}
+
+//Custom sh to restrict echo on jenkins pipeline console.
+def mysh(cmd) {
+    sh('#!/bin/sh -e\n' + cmd)
 }
