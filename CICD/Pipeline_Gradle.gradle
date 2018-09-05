@@ -18,9 +18,9 @@ node('Ubuntu') {
 
 
         echo "Reading regression.csv file..."
-        //def fileContent = readFile('./fileResources/regression.csv')
-        //def fileContent = readFile "${env.WORKSPACE}/regression.csv"
-       // readFile('./regression.csv')
+        def fileContent = readFile('./fileResources/regression.csv')
+
+       //readFile('./regression.csv')
        // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
         //def matcher = readFile('pom.xml')
 
@@ -31,13 +31,6 @@ node('Ubuntu') {
 */
 
         //def props = readProperties  file:'./test.properties'
-
-
-        def props = readProperties interpolate: true, file: 'test.properties'
-        def Var1= props['Monday']
-        def Var2= props['Tuesday']
-        echo "Var1=${Var1}"
-        echo "Var2=${Var2}"
 
 
         echo "File read"
