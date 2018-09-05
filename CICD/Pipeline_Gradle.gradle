@@ -36,11 +36,6 @@ node('Ubuntu') {
         startPRSEComponent();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
-    } finally {
-        stage('post-build') {
-            //mysh("ls -la ${WORKSPACE}")
-            echo "Finally block: Publisg reports here..."
-        }
     }
 }
 
