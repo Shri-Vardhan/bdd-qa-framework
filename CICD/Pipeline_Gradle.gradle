@@ -55,9 +55,9 @@ def downloadPRSEComponent() {
         echo 'Download PRSE component...'
         def jobBDD_QA_FRAMEWORK = build job: 'BDD_QA_FRAMEWORK', propagate: false,
                 parameters: [
-                        [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "Ubuntu"],
+                        [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
-                        [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_SingleTag"],
+                        [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Parallel"],
                         [$class: 'StringParameterValue', name: 'TAGNAME', value: "JenkinSlave"],
                         [$class: 'StringParameterValue', name: 'chandra', value: "chandra (SSH key for chandra user)"],
                 ]
