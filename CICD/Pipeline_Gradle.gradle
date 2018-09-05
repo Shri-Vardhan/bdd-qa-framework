@@ -40,7 +40,9 @@ node('Ubuntu') {
                 body: "Please go to ${env.BUILD_URL}.");
 
     } finally {
-
+        mail(to: 'chchandurao@gmail.com',
+                subject: "Finally: Test failed, '${env.JOB_NAME}' (${env.BUILD_NUMBER}) failed",
+                body: "Please go to ${env.BUILD_URL}.");
     }
 }
 
