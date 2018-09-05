@@ -17,28 +17,6 @@ node('Ubuntu') {
     downloadPRSE();
 
 
-        echo "Reading regression.csv file..."
-        def fileContent = readFile('./fileResources/regression.csv')
-
-       //readFile('./regression.csv')
-       // readFile file: './fileResources/regression.csv', encoding : 'utf-8'
-        //def matcher = readFile('pom.xml')
-
-/*        env.WORKSPACE = pwd()
-        echo "workspace = ${env.WORKSPACE}"
-       // def version = readFile "${env.WORKSPACE}/test.txt"
-        readFile('./test.txt')
-*/
-
-        //def props = readProperties  file:'./test.properties'
-
-
-        echo "File read"
-
-
-
-
-
 }
 
 def downloadPRSE() {
