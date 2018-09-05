@@ -13,9 +13,6 @@ node('Ubuntu') {
     sh "rm ${env.WORKSPACE}/* -fr"
 
 
-    echo "Calling method downloadPRSE..."
-    downloadPRSE();
-
     echo "For loop syntax..."
     for (j = 0; j < 3; j++) {
         println(j)
@@ -23,18 +20,28 @@ node('Ubuntu') {
 
     echo "Comparing two strings..."
     if ("Chandra" == "Chandra") {
-        echo    "Strings match match.."
+        echo "Strings matchs.."
     }
 
     echo "Comparing two number..."
     a = 10;
     b = 12;
-    if (a < b){
+    if (a < b) {
         echo "a value is less than b"
     }
+
+
+    echo "Calling method downloadPRSE..."
+    downloadPRSE();
 
 }
 
 def downloadPRSE() {
-    echo "Message from download method"
+    // Download PRSE network adapter
+    stage('Download PRSE network adapter') {
+        echo 'Download PRSE network adapter...'
+        def resultDetails = createResultSummary("Download PRSE", jobDownloadPRSE, false)
+
+    }
 }
+
