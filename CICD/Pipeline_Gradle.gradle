@@ -68,7 +68,7 @@ def startPRSEComponent() {
     // Start PRSE component
     stage('Start PRSE component...') {
         echo 'Start PRSE component...'
-        sh "/opt/maven/bin/mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
+        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
     }
 }
 
