@@ -35,10 +35,9 @@ node('Ubuntu') {
     }
 
     try {
-        echo "Calling method downloadPRSE..."
-        downloadPRSEComponent();
-        downloadRepositoryToUnixWorkSpace();
-        startTestOnUnixSlave();
+        echo "Executing tests on Unix and Windows machines..."
+        testOnWindowsSalve();
+        testonUnixSlave();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
     } finally {
@@ -49,9 +48,8 @@ node('Ubuntu') {
     }
 }
 
-
-def downloadPRSEComponent() {
-    // Download PRSE component
+// Calling downstream job
+def testOnWindowsSalve() {
     stage('Download PRSE component...') {
         echo 'Download PRSE component...'
         def jobBDD_QA_FRAMEWORK = build job: 'BDD_QA_FRAMEWORK', propagate: false,
@@ -65,6 +63,15 @@ def downloadPRSEComponent() {
     }
 }
 
+// Calling this job
+def testonUnixSlave() {
+    downloadRepositoryToUnixWorkSpace()
+    stage('Executing tests on Unix workspace...') {
+        echo 'Executing tests on Unix workspace...'
+        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
+    }
+}
+
 // Download code on to Unix slave - workspace
 def downloadRepositoryToUnixWorkSpace() {
     stage('Downloading repo to Unix workspace..') {
@@ -73,12 +80,6 @@ def downloadRepositoryToUnixWorkSpace() {
     }
 }
 
-def startTestOnUnixSlave() {
-    stage('Executing tests on Unix workspace...') {
-        echo 'Executing tests on Unix workspace...'
-        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
-    }
-}
 
 //Custom sh to restrict echo on jenkins pipeline console.
 def mysh(cmd) {
