@@ -18,7 +18,7 @@ node('Ubuntu') {
 
     echo "For loop syntax..."
     for (j = 0; j < 3; j++) {
-        echo "Value of j " ${j}
+        println(j)
     }
 
 
