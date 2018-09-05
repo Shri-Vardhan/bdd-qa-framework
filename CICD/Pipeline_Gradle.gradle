@@ -21,11 +21,16 @@ node('Ubuntu') {
         println(j)
     }
 
+    echo "Testing String compare.."
+    if ("Chandra" == "Shekar") {
+        echo    "Strings dont match.."
+    }
+
     echo "If condition syntax..."
     a = 10;
     b = 12;
     if (a < b){
-        echo a is less than b
+        echo "a is less than b"
     }
 
 }
