@@ -1,66 +1,66 @@
-    import java.text.SimpleDateFormat
+import java.text.SimpleDateFormat
 
-    node('Ubuntu') {
-        def resultDetails = ""
+node('Ubuntu') {
+    def resultDetails = ""
 
-        resultsHTMLFile = 'Result.html'
-
-
-        echo "Build number... ${env.BUILD_NUMBER}"
+    resultsHTMLFile = 'Result.html'
 
 
-        echo "Clearing workspace... "
-        sh "rm ${env.WORKSPACE}/* -fr"
+    echo "Build number... ${env.BUILD_NUMBER}"
 
 
-        echo "For loop syntax..."
-        for (j = 0; j < 3; j++) {
-            println(j)
-        }
+    echo "Clearing workspace... "
+    sh "rm ${env.WORKSPACE}/* -fr"
 
-        echo "Comparing two strings..."
-        if ("Chandra" == "Chandra") {
-            echo "Strings matchs.."
-        }
 
-        echo "Comparing two number..."
-        a = 10;
-        b = 12;
-        if (a < b) {
-            echo "a value is less than b"
-        }
+    echo "For loop syntax..."
+    for (j = 0; j < 3; j++) {
+        println(j)
+    }
 
-        try {
-            echo "Calling method downloadPRSE..."
-            downloadPRSEComponent();
-            startPRSEComponent();
-        } catch (all) {
-            echo "Catch block section: Write send email logic here..."
-        } finally {
-            echo "Finally block section: publish reports here"
+    echo "Comparing two strings..."
+    if ("Chandra" == "Chandra") {
+        echo "Strings matchs.."
+    }
+
+    echo "Comparing two number..."
+    a = 10;
+    b = 12;
+    if (a < b) {
+        echo "a value is less than b"
+    }
+
+    try {
+        echo "Calling method downloadPRSE..."
+        downloadPRSEComponent();
+        startPRSEComponent();
+    } catch (all) {
+        echo "Catch block section: Write send email logic here..."
+    } finally {
+        stage('Publish reports...') {
             publishHTML target: [
-                    allowMissing: false,
+                    allowMissing         : false,
                     alwaysLinkToLastBuild: false,
-                    keepAll: true,
-                    reportDir: 'coverage',
-                    reportFiles: 'index.html',
-                    reportName: 'RCov Report'
+                    keepAll              : true,
+                    reportDir            : 'coverage',
+                    reportFiles          : 'index.html',
+                    reportName           : 'RCov Report'
             ]
-
         }
     }
+}
 
 
-    def downloadPRSEComponent() {
-        // Download PRSE network adapter
-        stage('Download PRSE component...') {
-            echo 'Download PRSE component...'
-        }
+def downloadPRSEComponent() {
+    // Download PRSE network adapter
+    stage('Download PRSE component...') {
+        echo 'Download PRSE component...'
     }
+}
 
-    def startPRSEComponent() {
-        // Download PRSE network adapter
-        stage('Start PRSE component...') {
-            echo 'Start PRSE component'
-        }
+def startPRSEComponent() {
+    // Download PRSE network adapter
+    stage('Start PRSE component...') {
+        echo 'Start PRSE component'
     }
+}
