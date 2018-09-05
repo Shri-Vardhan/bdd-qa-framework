@@ -43,7 +43,7 @@ node('Ubuntu') {
                     alwaysLinkToLastBuild: false,
                     keepAll              : true,
                     reportDir            : 'coverage',
-                    reportFiles          : 'index.html',
+                    reportFiles          : 'Result.html',
                     reportName           : 'RCov Report'
             ]
         }
