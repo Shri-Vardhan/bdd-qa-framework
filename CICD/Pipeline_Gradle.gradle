@@ -10,7 +10,7 @@ node('Ubuntu') {
 
 
     echo "Clearing workspace... "
-    sh "rm ${env.WORKSPACE}/* -fr"
+   // sh "rm ${env.WORKSPACE}/* -fr"
 
 
     echo "For loop syntax..."
