@@ -55,7 +55,21 @@ def downloadPRSEComponent() {
 def startPRSEComponent() {
     // Start PRSE component
     stage('Start PRSE component...') {
-        echo 'Start PRSE component...'
+        steps {
+            script {
+                echo 'Start PRSE component...'
+                //sh "/opt/maven/bin/mvn clean test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @${env.TAGNAME}\""
+            }
+        }
+        post {
+            success {
+                echo "Compile / Execution success"
+            }
+            failure {
+                echo "Compile / Execution failed"
+            }
+        }
+
     }
 }
 
