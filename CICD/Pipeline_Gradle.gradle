@@ -10,7 +10,11 @@ node('Ubuntu') {
 
 
     echo "Clearing workspace... "
-   // sh "rm ${env.WORKSPACE}/* -fr"
+    sh "rm ${env.WORKSPACE}/* -fr"
+
+
+    echo "Executing shell command... "
+    mysh("ls -la ${WORKSPACE}")
 
 
     echo "For loop syntax..."
@@ -38,7 +42,7 @@ node('Ubuntu') {
         echo "Catch block section: Write send email logic here..."
     } finally {
         stage('post-build') {
-            mysh("ls -la ${WORKSPACE}")
+
             echo "Finally block: Publisg reports here..."
         }
     }
