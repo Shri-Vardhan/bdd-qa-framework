@@ -36,10 +36,9 @@ node('Ubuntu') {
 
     try {
         echo "Calling method downloadPRSE..."
-        testOnWindowsSlave();
-        downloadOnUbuntuSlave();
-        testOnUbuntuSlave();
-
+        downloadPRSEComponent();
+        downloadRepositoryToUnixWorkSpace();
+        startTestOnUnixSlave();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
     } finally {
@@ -51,10 +50,10 @@ node('Ubuntu') {
 }
 
 
-// Calling down stream jenkin job to execute test on windows slave
-def testOnWindowsSlave() {
-    stage('Calling DownStream Job') {
-        echo 'Calling downStream Job...'
+def downloadPRSEComponent() {
+    // Download PRSE component
+    stage('Download PRSE component...') {
+        echo 'Download PRSE component...'
         def jobBDD_QA_FRAMEWORK = build job: 'BDD_QA_FRAMEWORK', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
@@ -66,24 +65,20 @@ def testOnWindowsSlave() {
     }
 }
 
-// Execute tests on Unix slave
-def testOnUbuntuSlave() {
-    stage('Executing tests on Unix workspace...') {
-        echo 'Executing tests on Unix workspace...'
-        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
-    }
-}
-
-
 // Download code on to Unix slave - workspace
-def downloadOnUbuntuSlave() {
+def downloadRepositoryToUnixWorkSpace() {
     stage('Downloading repo to Unix workspace..') {
         echo 'Downloading repo to Unix workspace..'
         sh "/opt/maven/bin/mvn clean compile -pl common,rest -Denv=pre-production"
     }
 }
 
-
+def startTestOnUnixSlave() {
+    stage('Executing tests on Unix workspace...') {
+        echo 'Executing tests on Unix workspace...'
+        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
+    }
+}
 
 //Custom sh to restrict echo on jenkins pipeline console.
 def mysh(cmd) {
