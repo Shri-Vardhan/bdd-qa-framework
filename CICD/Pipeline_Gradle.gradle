@@ -32,16 +32,24 @@ node('Ubuntu') {
 
 
     echo "Calling method downloadPRSE..."
-    downloadPRSE();
+    downloadPRSEComponent();
+    startPRSEComponent();
 
 }
 
-def downloadPRSE() {
+def downloadPRSEComponent() {
     // Download PRSE network adapter
-    stage('Download PRSE network adapter') {
-        echo 'Download PRSE network adapter...'
+    stage('Download PRSE component...') {
+        echo 'Download PRSE component...'
 
 
     }
 }
 
+def startPRSEComponent() {
+    // Download PRSE network adapter
+    stage('Start PRSE component...') {
+        echo 'Start PRSE component'
+
+    }
+}
