@@ -30,11 +30,18 @@ node('Ubuntu') {
         echo "a value is less than b"
     }
 
+    try {
+        echo "Calling method downloadPRSE..."
+        downloadPRSEComponent();
+        startPRSEComponent();
+    } catch (all) {
+        mail(to: 'chchandurao@gmail.com',
+                subject: "FAILED: Test failed, '${env.JOB_NAME}' (${env.BUILD_NUMBER}) failed",
+                body: "Please go to ${env.BUILD_URL}.");
 
-    echo "Calling method downloadPRSE..."
-    downloadPRSEComponent();
-    startPRSEComponent();
+    } finally {
 
+    }
 }
 
 def downloadPRSEComponent() {
