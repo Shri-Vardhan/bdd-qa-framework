@@ -39,14 +39,7 @@ node('Ubuntu') {
     } finally {
         stage('post-build') {
             mysh("ls -la ${WORKSPACE}")
-            publishHTML target: [
-                    allowMissing         : false,
-                    alwaysLinkToLastBuild: false,
-                    keepAll              : true,
-                    reportDir            : 'coverage',
-                    reportFiles          : 'Result.html',
-                    reportName           : 'RCov Report'
-            ]
+
         }
     }
 }
