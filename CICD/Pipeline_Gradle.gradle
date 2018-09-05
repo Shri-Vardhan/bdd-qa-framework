@@ -1,64 +1,59 @@
-import java.text.SimpleDateFormat
+    import java.text.SimpleDateFormat
 
-node('Ubuntu') {
-    def resultDetails = ""
+    node('Ubuntu') {
+        def resultDetails = ""
 
-    resultsHTMLFile = 'Result.html'
-
-
-    echo "Build number... ${env.BUILD_NUMBER}"
+        resultsHTMLFile = 'Result.html'
 
 
-    echo "Clearing workspace... "
-    sh "rm ${env.WORKSPACE}/* -fr"
+        echo "Build number... ${env.BUILD_NUMBER}"
 
 
-    echo "For loop syntax..."
-    for (j = 0; j < 3; j++) {
-        println(j)
+        echo "Clearing workspace... "
+        sh "rm ${env.WORKSPACE}/* -fr"
+
+
+        echo "For loop syntax..."
+        for (j = 0; j < 3; j++) {
+            println(j)
+        }
+
+        echo "Comparing two strings..."
+        if ("Chandra" == "Chandra") {
+            echo "Strings matchs.."
+        }
+
+        echo "Comparing two number..."
+        a = 10;
+        b = 12;
+        if (a < b) {
+            echo "a value is less than b"
+        }
+
+        try {
+            echo "Calling method downloadPRSE..."
+            downloadPRSEComponent();
+            startPRSEComponent();
+        } catch (all) {
+            echo "Catch block section: Write send email logic here..."
+        } finally {
+            echo "Finally block section: publish reports here"
+            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
+
+        }
     }
 
-    echo "Comparing two strings..."
-    if ("Chandra" == "Chandra") {
-        echo "Strings matchs.."
+
+    def downloadPRSEComponent() {
+        // Download PRSE network adapter
+        stage('Download PRSE component...') {
+            echo 'Download PRSE component...'
+        }
     }
 
-    echo "Comparing two number..."
-    a = 10;
-    b = 12;
-    if (a < b) {
-        echo "a value is less than b"
+    def startPRSEComponent() {
+        // Download PRSE network adapter
+        stage('Start PRSE component...') {
+            echo 'Start PRSE component'
+        }
     }
-
-    try {
-        echo "Calling method downloadPRSE..."
-        downloadPRSEComponent();
-        startPRSEComponent();
-    } catch (all) {
-        mail(to: 'chchandurao@gmail.com',
-                subject: "FAILED: Test failed, '${env.JOB_NAME}' (${env.BUILD_NUMBER}) failed",
-                body: "Please go to ${env.BUILD_URL}.");
-
-    } finally {
-        mail(to: 'chchandurao@gmail.com',
-                subject: "Finally: Test failed, '${env.JOB_NAME}' (${env.BUILD_NUMBER}) failed",
-                body: "Please go to ${env.BUILD_URL}.");
-    }
-}
-
-def downloadPRSEComponent() {
-    // Download PRSE network adapter
-    stage('Download PRSE component...') {
-        echo 'Download PRSE component...'
-
-
-    }
-}
-
-def startPRSEComponent() {
-    // Download PRSE network adapter
-    stage('Start PRSE component...') {
-        echo 'Start PRSE component'
-
-    }
-}
