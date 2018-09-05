@@ -37,11 +37,6 @@ node('Ubuntu') {
 }
 
 def downloadPRSE() {
-    // Download PRSE network adapter
-    stage('Download PRSE network adapter') {
-        echo 'Download PRSE network adapter...'
-        def resultDetails = createResultSummary("Download PRSE", jobDownloadPRSE, false)
-
-    }
+    echo "testing"
 }
 
