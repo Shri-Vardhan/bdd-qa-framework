@@ -70,10 +70,10 @@ def printYamlPropertiesValues(){
     echo "Property value for 'yaml.live.info' is ${yaml.live.info}"
     echo "Property value for 'yaml.test.info' is ${yaml.test.info}"
 
-    yaml.live.info = 'live: hello world!'
-    yaml.test.info = 'test: hello world!'
+    //yaml.live.info = 'live: hello world!'
+   // yaml.test.info = 'test: hello world!'
 
-    writeFile file:"properties.yml", text:yamlToString(yaml)
+   // writeFile file:"properties.yml", text:yamlToString(yaml)
 }
 
 
