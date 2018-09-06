@@ -84,7 +84,7 @@ def printPropertiesValues() {
     echo "Property values read from .property file..."
     def server= props['Server']
     echo "          Server = ${server}"
-    def port= props['Port']
+    def port= props['port']
     echo "          Port number = ${port}"
 }
 
