@@ -88,13 +88,14 @@ def readYamlPropertiesFile() {
 
 // Method showing how to read xls file
 def readCSVFile() {
-    def fileContent = readFile('./fileResources/jenkins/pipeline_iterator/properties.csv')
+    echo "Accessing values from CSV as properties file..."
+    def fileContent = readFile('./rest/src/test/resources/Properties/properties.csv')
 
     def splitContent = fileContent.split('\n')
-    echo "Total number of entries found in CSV file = ${splitContent.size()}"
+    echo "          Total number of entries found in CSV file = ${splitContent.size()}"
 
     def colHeading = splitContent[0].split(',')
-    echo "Total number of columns found = ${colHeading.size()}"
+    echo "          Total number of columns found = ${colHeading.size()}"
 
 }
 
