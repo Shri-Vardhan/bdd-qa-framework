@@ -67,8 +67,8 @@ def testOnWindowsSalve() {
 
 def printYamlPropertiesValues(){
     def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
-    echo "Property value for 'yaml.live.info' is " ${yaml.live.info}
-    echo "Property value for 'yaml.test.info' is " ${yaml.test.info}
+    echo "Property value for 'yaml.live.info' is ${yaml.live.info}"
+    echo "Property value for 'yaml.test.info' is ${yaml.test.info}"
 
     yaml.live.info = 'live: hello world!'
     yaml.test.info = 'test: hello world!'
@@ -85,7 +85,6 @@ def printPropertiesValues() {
     def server= props['Server']
     def port= props['Port']
     echo "Server = ${server} & port number = ${port}"
-
 }
 
 // Calling this job
