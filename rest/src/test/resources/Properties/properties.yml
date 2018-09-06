@@ -1,8 +1,6 @@
 live:
-  info: live info change me
-  aaa: bbb
-  ddd: ccc
+  server: load01.SQL.access
+  port: 8080
 test:
-  info: test info change me
-  aaa: bbb
-  ddd: ccc
+  server: load02.SQL.access
+  port: 9090
