@@ -37,6 +37,7 @@ node('Ubuntu') {
     try {
         echo "Executing tests on Unix and Windows machines..."
         printPropertiesValues()
+        printYamlPropertiesValues()
         //testOnWindowsSalve();
         //testonUnixSlave();
     } catch (all) {
@@ -64,10 +65,22 @@ def testOnWindowsSalve() {
     }
 }
 
+def printYamlPropertiesValues(){
+    def yaml = readYaml file: "properties.yml"
+    echo "yaml.live.info property value is " ${yaml.live.info}
+    echo "yaml.test.info property value is " ${yaml.test.info}
+
+    yaml.live.info = 'live: hello world!'
+    yaml.test.info = 'test: hello world!'
+
+    writeFile file:"properties.yml", text:yamlToString(yaml)
+}
+
+
 // Calling this job
 def printPropertiesValues() {
     //def props = readProperties  file:'./test.properties'
-    echo "Property values read..."
+    echo "Reading .property file..."
     def props = readProperties  file:'./rest/src/test/resources/Properties/test.properties'
     def Var1= props['Monday']
     def Var2= props['Tuesday']
