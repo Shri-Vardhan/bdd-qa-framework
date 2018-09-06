@@ -36,8 +36,9 @@ node('Ubuntu') {
 
     try {
         echo "Executing tests on Unix and Windows machines..."
+        printPropertiesValues()
         //testOnWindowsSalve();
-        testonUnixSlave();
+        //testonUnixSlave();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
     } finally {
@@ -61,6 +62,16 @@ def testOnWindowsSalve() {
                         [$class: 'StringParameterValue', name: 'chandra', value: "chandra (SSH key for chandra user)"],
                 ]
     }
+}
+
+// Calling this job
+def printPropertiesValues() {
+    //def props = readProperties  file:'./test.properties'
+    def props = readProperties  file:'./test.properties'
+    def Var1= props['Monday']s
+    def Var2= props['Tuesday']
+    echo "Var1=${Var1}"
+    echo "Var2=${Var2}"
 }
 
 // Calling this job
