@@ -1,44 +1,17 @@
-import java.text.SimpleDateFormat
-
 node('Ubuntu') {
     def resultDetails = ""
-
     resultsHTMLFile = 'Result.html'
-
-
-    echo "Build number... ${env.BUILD_NUMBER}"
-
-
-    echo "Clearing workspace... "
-    // sh "rm ${env.WORKSPACE}/* -fr"
-
 
     echo "Executing shell command... "
     mysh("ls -la ${WORKSPACE}")
 
-
-    echo "For loop syntax..."
-    for (j = 0; j < 3; j++) {
-        println(j)
-    }
-
-    echo "Comparing two strings..."
-    if ("Chandra" == "Chandra") {
-        echo "Strings matchs.."
-    }
-
-    echo "Comparing two number..."
-    a = 10;
-    b = 12;
-    if (a < b) {
-        echo "a value is less than b"
-    }
-
     try {
-        echo "Executing tests on Unix and Windows machines..."
-        printPropertiesValues()
-        printYamlPropertiesValues()
-        //testOnWindowsSalve();
+        printEnvironmentVariables()
+        forLoopSyntax()
+        comparingStringAndNumbers()
+        readDotPropertiesFile()
+        readYamlPropertiesFile()
+        callDownStreamJob();
         //testonUnixSlave();
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
@@ -46,12 +19,20 @@ node('Ubuntu') {
         stage('post-build') {
 
             echo "Finally block: Publisg reports here..."
+            publishHTML target: [
+                    allowMissing         : false,
+                    alwaysLinkToLastBuild: false,
+                    keepAll              : true,
+                    reportDir            : 'coverage',
+                    reportFiles          : 'index.html',
+                    reportName           : 'RCov Report'
+            ]
         }
     }
 }
 
-// Calling downstream job
-def testOnWindowsSalve() {
+// Below method will call a different jenkin job
+def callDownStreamJob() {
     stage('Download PRSE component...') {
         echo 'Download PRSE component...'
         def jobBDD_QA_FRAMEWORK = build job: 'BDD_QA_FRAMEWORK', propagate: false,
@@ -65,26 +46,51 @@ def testOnWindowsSalve() {
     }
 }
 
-def printYamlPropertiesValues(){
-    def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
+def printEnvironmentVariables() {
+    echo "Environment variables..."
+    echo "          Build number = ${env.BUILD_NUMBER}"
+}
 
+def forLoopSyntax() {
+    echo "For loop syntax..."
+    for (j = 0; j < 3; j++) {
+        println(j)
+    }
+}
+
+def comparingStringAndNumbers() {
+    echo "Comparing two strings..."
+    if ("Chandra" == "Chandra") {
+        echo "Two strings match.."
+    }
+
+    echo "Comparing two number..."
+    a = 10;
+    b = 12;
+    if (a < b) {
+        echo "Number a value is less than number b value"
+    }
+}
+
+
+def readYamlPropertiesFile() {
+    def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
     echo "Property values read from YAML file..."
     echo "'         yaml.live.server' = ${yaml.live.server}"
     echo "'         yaml.live.port' = ${yaml.live.port}"
 
     echo "'         yaml.test.server' = ${yaml.test.server}"
     echo "'         yaml.test.port' = ${yaml.test.port}"
-
 }
 
 
-def printPropertiesValues() {
-    def props = readProperties  file:'./rest/src/test/resources/Properties/test.properties'
+def readDotPropertiesFile() {
+    def props = readProperties file: './rest/src/test/resources/Properties/test.properties'
 
     echo "Property values read from .property file..."
-    def server= props['Server']
+    def server = props['server']
     echo "          Server = ${server}"
-    def port= props['port']
+    def port = props['port']
     echo "          Port number = ${port}"
 }
 
@@ -104,7 +110,6 @@ def downloadRepositoryToUnixWorkSpace() {
         sh "/opt/maven/bin/mvn clean compile -pl common,rest -Denv=pre-production"
     }
 }
-
 
 //Custom sh to restrict echo on jenkins pipeline console.
 def mysh(cmd) {
