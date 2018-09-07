@@ -91,6 +91,7 @@ def readCSVFile() {
 
     def splitContent = fileContent.split('\n')
     echo "          Total number of entries found in CSV file = ${splitContent.size()}"
+    echo "          First line entries...   = ${splitContent[1].toString()}"
 
     def colHeading = splitContent[0].split(',')
     echo "          Total number of columns found = ${colHeading.size()}"
