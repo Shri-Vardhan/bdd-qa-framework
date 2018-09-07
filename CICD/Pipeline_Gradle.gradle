@@ -49,7 +49,6 @@ def printEnvironmentVariables() {
     echo "          Build number = ${env.BUILD_NUMBER}"
 }
 
-
 // Method showing syntax for for loop
 def forLoopSyntax() {
     echo "For loop syntax..."
@@ -72,7 +71,6 @@ def comparingStringAndNumbers() {
         echo "Number a value is less than number b value"
     }
 }
-
 
 // Method showing how to read YAML properties file
 def readYamlPropertiesFile() {
@@ -97,8 +95,26 @@ def readCSVFile() {
     def colHeading = splitContent[0].split(',')
     echo "          Total number of columns found = ${colHeading.size()}"
 
-}
+    colValues = splitContent[i].split(',')
+    for (int i = 0; i <colValues.size() ; i++) {
+        echo "          ${colValues[i]}"
+    }
 
+
+
+/*    for (i = 1; i < splitContent.size(); i++) {
+        def colValuesMap = [:]
+        colValues = splitContent[i].split(',')
+        for (j = 0; j < colValues.size(); j++) {
+            colValuesMap.put(colHeading[j].replaceAll('\r', ''), colValues[j].replaceAll('\r', ''))
+        }
+        if (colValues.size() < colHeading.size()) {
+            for (k = colValues.size(); k < colHeading.size(); k++) {
+                colValuesMap.put(colHeading[k].replaceAll('\r', ''), "")
+            }
+        }
+    }*/
+}
 
 // Method showing how to read .properties file
 def readDotPropertiesFile() {
@@ -115,7 +131,6 @@ def readDotPropertiesFile() {
 def mysh(cmd) {
     sh('#!/bin/sh -e\n' + cmd)
 }
-
 
 // Calling this job
 def testonUnixSlave() {
