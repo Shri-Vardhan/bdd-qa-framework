@@ -83,7 +83,6 @@ def readYamlPropertiesFile() {
     echo "'         yaml.test.port' = ${yaml.test.port}"
 }
 
-
 // Method showing how to read xls file
 def readCSVFile() {
     echo "Accessing values from CSV as properties file..."
@@ -91,17 +90,17 @@ def readCSVFile() {
 
     def splitContent = fileContent.split('\n')
     echo "          Total number of entries found in CSV file = ${splitContent.size()}"
-    echo "          First line entries...   = ${splitContent[1].toString()}"
+    for (int i = 0; i < $ { splitContent.size() }; i++) {
+        echo "          First line entries...   = ${splitContent[i].toString()}"
+    }
 
     def colHeading = splitContent[0].split(',')
     echo "          Total number of columns found = ${colHeading.size()}"
 
     colValues = splitContent[i].split(',')
-    for (int i = 0; i <colValues.size() ; i++) {
+    for (int i = 0; i < $ { colValues.size() }; i++) {
         echo "          ${colValues[i]}"
     }
-
-
 
 /*    for (i = 1; i < splitContent.size(); i++) {
         def colValuesMap = [:]
