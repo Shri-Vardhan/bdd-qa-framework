@@ -98,13 +98,9 @@ def readCSVFile() {
     def colHeading = splitContent[0].split(',')
     echo "          Total number of columns found = ${colHeading.size()}"
     for (int i = 0; i < colHeading.size(); i++) {
-        echo "          Column Headers...   = ${colHeading[i].toString()} \n "
+        echo "          Column Headers ${i} ...   = ${colHeading[i].toString()} \n "
     }
 
-    colValues = splitContent[i].split(',')
-    for (int i = 0; i < colValues.size(); i++) {
-        echo "          ${colValues[i]}"
-    }
 
 /*    for (i = 1; i < splitContent.size(); i++) {
         def colValuesMap = [:]
