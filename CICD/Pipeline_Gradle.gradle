@@ -88,10 +88,11 @@ def readCSVFile() {
     echo "Accessing values from CSV as properties file..."
     def fileContent = readFile('./rest/src/test/resources/Properties/properties.csv')
 
+
     def splitContent = fileContent.split('\n')
     echo "          Total number of entries found in CSV file = ${splitContent.size()}"
     for (int i = 0; i < splitContent.size(); i++) {
-        echo "          First line entries...   = ${splitContent[i].toString()}"
+        echo "          Line ${i} entries...   = ${splitContent[i].toString()} \n "
     }
 
     def colHeading = splitContent[0].split(',')
