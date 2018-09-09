@@ -49,6 +49,7 @@ def printEnvironmentVariables() {
     echo "          Build number = ${env.BUILD_NUMBER}"
 }
 
+
 // Method showing syntax for for loop
 def forLoopSyntax() {
     echo "For loop syntax..."
@@ -56,6 +57,7 @@ def forLoopSyntax() {
         println(j)
     }
 }
+
 
 // Method showing how two numbers or strings can be compared
 def comparingStringAndNumbers() {
@@ -72,6 +74,7 @@ def comparingStringAndNumbers() {
     }
 }
 
+
 // Method showing how to read YAML properties file
 def readYamlPropertiesFile() {
     def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
@@ -83,11 +86,11 @@ def readYamlPropertiesFile() {
     echo "'         yaml.test.port' = ${yaml.test.port}"
 }
 
+
 // Method showing how to read xls file
 def readCSVFile() {
     echo "Accessing values from CSV as properties file..."
     def fileContent = readFile('./rest/src/test/resources/Properties/properties.csv')
-
 
     def splitContent = fileContent.split('\n')
     echo "          Total number of entries found in CSV file = ${splitContent.size()}"
@@ -100,21 +103,8 @@ def readCSVFile() {
     for (int i = 0; i < colHeading.size(); i++) {
         echo "          Column Headers ${i} ...   = ${colHeading[i].toString()} \n "
     }
-
-
-/*    for (i = 1; i < splitContent.size(); i++) {
-        def colValuesMap = [:]
-        colValues = splitContent[i].split(',')
-        for (j = 0; j < colValues.size(); j++) {
-            colValuesMap.put(colHeading[j].replaceAll('\r', ''), colValues[j].replaceAll('\r', ''))
-        }
-        if (colValues.size() < colHeading.size()) {
-            for (k = colValues.size(); k < colHeading.size(); k++) {
-                colValuesMap.put(colHeading[k].replaceAll('\r', ''), "")
-            }
-        }
-    }*/
 }
+
 
 // Method showing how to read .properties file
 def readDotPropertiesFile() {
@@ -127,10 +117,12 @@ def readDotPropertiesFile() {
     echo "          Port number = ${port}"
 }
 
+
 //Custom method to execute sh command on Linux box.
 def mysh(cmd) {
     sh('#!/bin/sh -e\n' + cmd)
 }
+
 
 // Calling this job
 def testonUnixSlave() {
@@ -140,6 +132,7 @@ def testonUnixSlave() {
         sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
     }
 }
+
 
 // Download code on to Unix slave - workspace
 def downloadRepositoryToUnixWorkSpace() {
