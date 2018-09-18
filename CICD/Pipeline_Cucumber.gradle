@@ -35,7 +35,7 @@ def callDownStreamJob() {
         def jobBDD_QA_FRAMEWORK = build job: 'GuessNumber', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
-                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "masters"],
+                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
     }
