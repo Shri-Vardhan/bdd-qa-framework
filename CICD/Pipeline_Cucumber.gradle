@@ -14,8 +14,15 @@ node('Ubuntu') {
         readYamlPropertiesFile()
         readCSVFile()
 
-        callDownStreamJob();
+        //callDownStreamJob();
         //testonUnixSlave();
+
+        resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        testFound = true
+        resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+
 
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
@@ -32,7 +39,7 @@ node('Ubuntu') {
 def callDownStreamJob() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
-        def jobBDD_QA_FRAMEWORK = build job: 'GuessNumber', propagate: false,
+        def jobGuessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
