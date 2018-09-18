@@ -37,7 +37,7 @@ node('Ubuntu') {
                     keepAll: true,
                     reportDir: '',
                     reportFiles: 'index.html',
-                    reportName: "RCov Report"
+                    reportName: "Execution summary"
             ])
         }
 
