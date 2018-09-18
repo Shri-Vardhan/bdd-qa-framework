@@ -17,6 +17,10 @@ node('Ubuntu') {
         //callDownStreamJob();
         //testonUnixSlave();
 
+        resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
 
 
     } catch (all) {
