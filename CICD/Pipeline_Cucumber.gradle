@@ -31,7 +31,7 @@ node('Ubuntu') {
             echo "Finally block: Publisg reports here..."
            // publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
 
-            publishHTML (target: [
+            publishHTML ([
                     allowMissing: false,
                     alwaysLinkToLastBuild: false,
                     keepAll: true,
