@@ -29,17 +29,7 @@ node('Ubuntu') {
     } finally {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
-           // publishHTML(target:[allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
-
-
-            publishHTML (target: [
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: false,
-                    keepAll: true,
-                    reportDir: 'coverage',
-                    reportFiles: 'index.html',
-                    reportName: "RCov Report"
-            ])
+            publishHTML(target:[allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
         }
 
     }
