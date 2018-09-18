@@ -29,47 +29,20 @@ node('Ubuntu') {
     } finally {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
-            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
+           // publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
+
+            publishHTML (target: [
+                    allowMissing: false,
+                    alwaysLinkToLastBuild: false,
+                    keepAll: true,
+                    reportDir: 'coverage',
+                    reportFiles: 'index.html',
+                    reportName: "RCov Report"
+            ])
         }
 
     }
 }
-
-
-def createResultSummary(runTitle, buildObject, addCucumberPath) {
-    def colorValue = "#b3ff66"
-    if (buildObject.currentResult == "FAILURE") {
-        currentBuild.result = 'FAILURE'
-        colorValue = "#ff9999"
-    }
-    if (buildObject.currentResult == "ABORTED") {
-        currentBuild.result = 'ABORTED'
-        colorValue = "#e0e0e0"
-    }
-    def resultDetails = ""
-    if (buildObject != null) {
-        resultDetails = resultDetails + "<div><h3>" + runTitle + "</h3></div>"
-        if (addCucumberPath) {
-            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a>,    <a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\">Cucumber Report</a></td></tr></table>"
-        } else {
-            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a> </td></tr></table>"
-        }
-    }
-    return resultDetails
-}
-
-
-def setJobResult(String result) {
-    if ("FAILURE".equals(result)) {
-        currentBuild.result = 'FAILURE'
-        error 'Build failed'
-    } else if ("ABORTED".equals(result)) {
-        currentBuild.result = 'ABORTED'
-        error 'Build aborted'
-    }
-}
-
-
 
 // Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
 def callDownStreamJob() {
@@ -81,13 +54,6 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-        def resultDetails = createResultSummary("Download PRSE", jobGuessNumber, false)
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
-        setJobResult(jobGuessNumber.result)
-        def returnValue = jobGuessNumber.buildVariables
-        resultDetails = "<div>Downloaded PRSE version : '" + returnValue['VERSION_NUMBER'] + "', full path : '" + returnValue['PRSE'] + "'</div>"
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
-        echo "Job execution duration:" + jobGuessNumber.durationString
     }
 }
 
