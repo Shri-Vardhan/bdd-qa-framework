@@ -14,7 +14,7 @@ node('Ubuntu') {
         readYamlPropertiesFile()
         readCSVFile()
 
-        //callDownStreamJob();
+        callDownStreamJob();
         //testonUnixSlave();
 
     } catch (all) {
