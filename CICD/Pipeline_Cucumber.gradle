@@ -30,15 +30,13 @@ node('Ubuntu') {
 
 // Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
 def callDownStreamJob() {
-    stage('Download PRSE component...') {
-        echo 'Download PRSE component...'
-        def jobBDD_QA_FRAMEWORK = build job: 'BDD_QA_FRAMEWORK', propagate: false,
+    stage('ExecuteGuessNumber...') {
+        echo 'Executing guess number...'
+        def jobBDD_QA_FRAMEWORK = build job: 'GuessNumber', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
-                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
-                        [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Parallel"],
-                        [$class: 'StringParameterValue', name: 'TAGNAME', value: "JenkinSlave"],
-                        [$class: 'StringParameterValue', name: 'chandra', value: "chandra (SSH key for chandra user)"],
+                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "masters"],
+                        [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
     }
 }
