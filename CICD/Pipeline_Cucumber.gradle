@@ -4,7 +4,7 @@ node('Ubuntu') {
 
     echo "Executing shell command... "
     mysh("ls -la ${WORKSPACE}")
-    mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + resultHTMLFile)
+    mysh('echo \'' + "Execution started at " + '\' > ' + resultHTMLFile)
     try {
         printEnvironmentVariables()
         forLoopSyntax()
