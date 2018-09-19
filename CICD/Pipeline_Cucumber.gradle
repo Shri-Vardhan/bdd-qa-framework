@@ -1,4 +1,4 @@
-node('Ubuntu') {
+node('master') {
     def resultDetails = ""
     resultHTMLFile = 'Result.html'
 
