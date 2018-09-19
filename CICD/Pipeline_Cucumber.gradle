@@ -1,6 +1,8 @@
 node('master') {
     def resultDetails = ""
     resultsHTMLFile = 'Result.html'
+    File file = new File("Result.html")
+    println "The file ${file.absolutePath} has ${file.length()} bytes"
 
    // echo "Executing shell command... "
     //mysh("ls -la ${WORKSPACE}")
@@ -18,9 +20,9 @@ node('master') {
         //testonUnixSlave();
 
         resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        //mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
         resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+       // mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
 
 
     } catch (all) {
@@ -46,6 +48,7 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
+
     }
 }
 
