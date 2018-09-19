@@ -2,8 +2,8 @@ node('master') {
     def resultDetails = ""
     resultsHTMLFile = 'Result.html'
 
-    echo "Executing shell command... "
-    mysh("ls -la ${WORKSPACE}")
+   // echo "Executing shell command... "
+    //mysh("ls -la ${WORKSPACE}")
 
     try {
        // printEnvironmentVariables()
