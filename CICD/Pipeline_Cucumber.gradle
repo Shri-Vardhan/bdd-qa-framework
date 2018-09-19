@@ -1,55 +1,27 @@
-node('master') {
-
-
-
-            def fileName = "index.html"
-// Defining a file handler/pointer to handle the file.
-    def inputFile = new File(fileName)
-// Check if a file with same name exisits in the folder.
-    if(inputFile.exists())
-    {
-        // if a file exisits then it will print the message to the log.
-        println("A file named " + fileName + " already exisits in the same folder")
-    }
-    else
-    {
-        //else it will create a file and write the text "Hello World !"
-        println("Hello World !")
-
-
-    }
-
-
-
-
-
+node('Ubuntu') {
     def resultDetails = ""
-    resultsHTMLFile = 'index.html'
-    File file = new File("index.html")
-    file.write "This is the first line\n"
-    file << "This is the second line\n"
-    file << "This is the third line\n"
-    println "The file ${file.absolutePath} has ${file.length()} bytes"
+    resultsHTMLFile = 'Result.html'
 
-   // echo "Executing shell command... "
-    //mysh("ls -la ${WORKSPACE}")
+    echo "Executing shell command... "
+    mysh("ls -la ${WORKSPACE}")
 
     try {
-       // printEnvironmentVariables()
-        //forLoopSyntax()
-       // comparingStringAndNumbers()
+        printEnvironmentVariables()
+        forLoopSyntax()
+        comparingStringAndNumbers()
 
-        //readDotPropertiesFile()
-        //readYamlPropertiesFile()
-       // readCSVFile()
+        readDotPropertiesFile()
+        readYamlPropertiesFile()
+        readCSVFile()
 
         //callDownStreamJob();
         //testonUnixSlave();
+        mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + resultHTMLFile)
 
         resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
-        //mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
         resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
-       // mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
 
 
     } catch (all) {
@@ -58,7 +30,7 @@ node('master') {
     } finally {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
-            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: 'reports', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
+            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
 
         }
 
@@ -75,7 +47,6 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-
     }
 }
 
@@ -85,7 +56,6 @@ def printEnvironmentVariables() {
     echo "          Build number = ${env.BUILD_NUMBER}"
 }
 
-
 // Method showing syntax for for loop
 def forLoopSyntax() {
     echo "For loop syntax..."
@@ -93,7 +63,6 @@ def forLoopSyntax() {
         println(j)
     }
 }
-
 
 // Method showing how two numbers or strings can be compared
 def comparingStringAndNumbers() {
@@ -110,7 +79,6 @@ def comparingStringAndNumbers() {
     }
 }
 
-
 // Method showing how to read YAML properties file
 def readYamlPropertiesFile() {
     def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
@@ -121,7 +89,6 @@ def readYamlPropertiesFile() {
     echo "'         yaml.test.server' = ${yaml.test.server}"
     echo "'         yaml.test.port' = ${yaml.test.port}"
 }
-
 
 // Method showing how to read xls file
 def readCSVFile() {
@@ -141,7 +108,6 @@ def readCSVFile() {
     }
 }
 
-
 // Method showing how to read .properties file
 def readDotPropertiesFile() {
     def props = readProperties file: './rest/src/test/resources/Properties/test.properties'
@@ -153,12 +119,10 @@ def readDotPropertiesFile() {
     echo "          Port number = ${port}"
 }
 
-
 //Custom method to execute sh command on Linux box.
 def mysh(cmd) {
     sh('#!/bin/sh -e\n' + cmd)
 }
-
 
 // Calling this job
 def testonUnixSlave() {
@@ -168,7 +132,6 @@ def testonUnixSlave() {
         sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
     }
 }
-
 
 // Download code on to Unix slave - workspace
 def downloadRepositoryToUnixWorkSpace() {
