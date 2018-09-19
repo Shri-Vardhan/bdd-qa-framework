@@ -2,6 +2,9 @@ node('master') {
     def resultDetails = ""
     resultsHTMLFile = 'Result.html'
     File file = new File("Result.html")
+    file.write "This is the first line\n"
+    file << "This is the second line\n"
+    file << "This is the third line\n"
     println "The file ${file.absolutePath} has ${file.length()} bytes"
 
    // echo "Executing shell command... "
@@ -16,7 +19,7 @@ node('master') {
         //readYamlPropertiesFile()
        // readCSVFile()
 
-        callDownStreamJob();
+        //callDownStreamJob();
         //testonUnixSlave();
 
         resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
