@@ -1,4 +1,4 @@
-node('Ubuntu') {
+node('master') {
     def resultDetails = ""
     resultsHTMLFile = 'Result.html'
 
@@ -6,13 +6,13 @@ node('Ubuntu') {
     mysh("ls -la ${WORKSPACE}")
 
     try {
-        printEnvironmentVariables()
-        forLoopSyntax()
-        comparingStringAndNumbers()
+       // printEnvironmentVariables()
+        //forLoopSyntax()
+       // comparingStringAndNumbers()
 
-        readDotPropertiesFile()
-        readYamlPropertiesFile()
-        readCSVFile()
+        //readDotPropertiesFile()
+        //readYamlPropertiesFile()
+       // readCSVFile()
 
         //callDownStreamJob();
         //testonUnixSlave();
