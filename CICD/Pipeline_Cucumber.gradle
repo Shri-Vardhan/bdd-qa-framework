@@ -4,7 +4,7 @@ node('Ubuntu') {
 
     echo "Executing shell command... "
     mysh("ls -la ${WORKSPACE}")
-
+    mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + resultHTMLFile)
     try {
         printEnvironmentVariables()
         forLoopSyntax()
@@ -16,7 +16,7 @@ node('Ubuntu') {
 
         //callDownStreamJob();
         //testonUnixSlave();
-        mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + resultHTMLFile)
+
 
         resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
         mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
