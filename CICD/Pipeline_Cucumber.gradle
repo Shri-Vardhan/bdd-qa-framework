@@ -1,4 +1,28 @@
 node('master') {
+
+
+
+            def fileName = "index.html"
+// Defining a file handler/pointer to handle the file.
+    def inputFile = new File(fileName)
+// Check if a file with same name exisits in the folder.
+    if(inputFile.exists())
+    {
+        // if a file exisits then it will print the message to the log.
+        println("A file named " + fileName + " already exisits in the same folder")
+    }
+    else
+    {
+        //else it will create a file and write the text "Hello World !"
+        println("Hello World !")
+
+
+    }
+
+
+
+
+
     def resultDetails = ""
     resultsHTMLFile = 'index.html'
     File file = new File("index.html")
