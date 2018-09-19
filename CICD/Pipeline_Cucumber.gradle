@@ -1,6 +1,6 @@
 node('Ubuntu') {
     def resultDetails = ""
-    resultsHTMLFile = 'Result.html'
+    resultHTMLFile = 'Result.html'
 
     echo "Executing shell command... "
     mysh("ls -la ${WORKSPACE}")
