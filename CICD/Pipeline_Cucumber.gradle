@@ -14,7 +14,7 @@ node('master') {
         //readYamlPropertiesFile()
        // readCSVFile()
 
-        //callDownStreamJob();
+        callDownStreamJob();
         //testonUnixSlave();
 
         resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
@@ -29,16 +29,8 @@ node('master') {
     } finally {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
-           // publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'index.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
             publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
-/*            publishHTML ([
-                    allowMissing: false,
-                    alwaysLinkToLastBuild: false,
-                    keepAll: true,
-                    reportDir: '',
-                    reportFiles: 'index.html',
-                    reportName: "Executionsummary"
-            ])*/
+
         }
 
     }
