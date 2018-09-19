@@ -2,26 +2,27 @@ node('Ubuntu') {
     def resultDetails = ""
     resultHTMLFile = 'Result.html'
 
-    echo "Executing shell command... "
-    mysh("ls -la ${WORKSPACE}")
-    mysh('echo \'' + "Execution started at " + '\' > ' + resultHTMLFile)
+    //echo "Executing shell command... "
+    //mysh("ls -la ${WORKSPACE}")
+   //mysh('echo \'' + "Execution started at " + '\' > ' + resultHTMLFile)
     try {
-        printEnvironmentVariables()
-        forLoopSyntax()
-        comparingStringAndNumbers()
+        //printEnvironmentVariables()
+        //forLoopSyntax()
+       // comparingStringAndNumbers()
 
-        readDotPropertiesFile()
-        readYamlPropertiesFile()
-        readCSVFile()
+       // readDotPropertiesFile()
+       // readYamlPropertiesFile()
+       // readCSVFile()
 
         //callDownStreamJob();
         //testonUnixSlave();
 
+        echo some-text  > Result.html
 
-        resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
-        resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
-        mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        //resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
+        //mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+       // resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
+       // mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
 
 
     } catch (all) {
