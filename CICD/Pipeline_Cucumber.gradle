@@ -17,7 +17,8 @@ node('master') {
         //callDownStreamJob();
         //testonUnixSlave();
 
-        echo some-text  > Result.html
+        bat " echo some-text  > Result.html"
+
 
         //resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
         //mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
