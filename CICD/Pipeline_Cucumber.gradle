@@ -21,7 +21,7 @@ node('master') {
 
 
         //resultDetails = "<div><h3>-------------------------------------------------------------------------------------------------------------------------------------------------------------------------</h3></div>"
-        //mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
+        bat "echo more test to >> " + resultHTMLFile
        // resultDetails = "<div><h3> Validating report : '" + colValuesMap['REPORT_NAME'] + "'</h3></div>"
        // mysh('echo \'' + resultDetails + '\' >> ' + resultHTMLFile)
 
