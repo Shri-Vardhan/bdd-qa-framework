@@ -71,7 +71,7 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-        def resultDetails = createResultSummary("Download PRSE", jobDownloadPRSE, false)
+        def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
         bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
         setJobResult(jobGuessNumber.result)
         def returnValue = jobGuessNumber.buildVariables

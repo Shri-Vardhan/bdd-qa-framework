@@ -6,6 +6,6 @@ Feature: Execute two scenarios in parallel
   Scenario: Scenario01 executes in parallel
     Then check IF GUESSNUMBER "15" ISEQUAL TO RANDOMNUMBER for every "5" sec with max timeout of "120" sec
 
-  @stage02
-  Scenario: Scenario02 executes in parallel
-    Then check IF GUESSNUMBER "10" ISEQUAL TO RANDOMNUMBER for every "5" sec with max timeout of "120" sec
+#  @stage02
+#  Scenario: Scenario02 executes in parallel
+#    Then check IF GUESSNUMBER "10" ISEQUAL TO RANDOMNUMBER for every "5" sec with max timeout of "120" sec
