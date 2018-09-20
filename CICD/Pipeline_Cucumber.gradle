@@ -52,7 +52,8 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
     if (buildObject != null) {
         resultDetails = resultDetails + "<div><h3>" + runTitle + "</h3></div>"
         if (addCucumberPath) {
-            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a>,    <a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\">Cucumber Report</a></td></tr></table>"
+            //resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a>,    <a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\">Cucumber Report</a></td></tr></table>"
+            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a> </td></tr></table>"
         } else {
             resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a> </td></tr></table>"
         }
@@ -71,11 +72,12 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
 
-        resultDetails = "Testing2"
+        resultDetails = "Testing3"
         bat "echo  $resultDetails >> " + resultHTMLFile
 
 
         resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
+
         bat "echo  $resultDetails >> " + resultHTMLFile
 
     }
