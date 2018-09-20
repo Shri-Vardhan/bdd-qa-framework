@@ -14,7 +14,7 @@ node('master') {
         readYamlPropertiesFile()
         //readCSVFile()
 
-        //callDownStreamJob();
+        callDownStreamJob();
         //testonUnixSlave();
 
 
@@ -35,6 +35,31 @@ def createHtmlReportFile() {
     bat " echo some-text  > Result.html"
     bat "echo more test to >> " + resultHTMLFile
 }
+
+
+def createResultSummary(runTitle, buildObject, addCucumberPath) {
+    def colorValue = "#b3ff66"
+    if (buildObject.currentResult == "FAILURE") {
+        currentBuild.result = 'FAILURE'
+        colorValue = "#ff9999"
+    }
+    if (buildObject.currentResult == "ABORTED") {
+        currentBuild.result = 'ABORTED'
+        colorValue = "#e0e0e0"
+    }
+    def resultDetails = ""
+    if (buildObject != null) {
+        resultDetails = resultDetails + "<div><h3>" + runTitle + "</h3></div>"
+        if (addCucumberPath) {
+            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a>,    <a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\">Cucumber Report</a></td></tr></table>"
+        } else {
+            resultDetails = resultDetails + "<table><tr><td style='width: 1000px' bgcolor='" + colorValue + "'>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : <a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\">Click Here</a> </td></tr></table>"
+        }
+    }
+    return resultDetails
+}
+
+
 
 // Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
 def callDownStreamJob() {
