@@ -1,6 +1,7 @@
 node('master') {
     def resultDetails = ""
     resultHTMLFile = 'Result.html'
+    resultHTMLFile = 'test.html'
 
     try {
 
@@ -24,7 +25,8 @@ node('master') {
     } finally {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
-            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html', reportName: 'Execution summary', reportTitles: 'Execution summary'])
+            publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html,test.html', reportName: 'Execution summary1', reportTitles: 'Execution summary2'])
+
 
         }
 
@@ -32,6 +34,7 @@ node('master') {
 }
 
 def createHtmlReportFile() {
+    bat " echo some-text  > test.html"
     bat " echo some-text  > Result.html"
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultHTMLFile
