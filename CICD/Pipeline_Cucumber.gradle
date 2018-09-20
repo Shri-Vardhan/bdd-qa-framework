@@ -12,7 +12,7 @@ node('master') {
 
         readDotPropertiesFile()
         readYamlPropertiesFile()
-        readCSVFile()
+        //readCSVFile()
 
         //callDownStreamJob();
         //testonUnixSlave();
