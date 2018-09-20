@@ -71,6 +71,13 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
+        def resultDetails = createResultSummary("Download PRSE", jobDownloadPRSE, false)
+        bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
+        setJobResult(jobGuessNumber.result)
+        def returnValue = jobGuessNumber.buildVariables
+        resultDetails = "<div>Downloaded PRSE version : '" + returnValue['VERSION_NUMBER'] + "', full path : '" + returnValue['PRSE'] + "'</div>"
+        bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
+        echo "Job execution duration:" + jobGuessNumber.durationString
     }
 }
 
