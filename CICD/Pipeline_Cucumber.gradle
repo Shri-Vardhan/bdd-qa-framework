@@ -33,8 +33,10 @@ node('master') {
 
 def createHtmlReportFile() {
     bat " echo some-text  > Result.html"
-    bat "line 01 >> " + resultHTMLFile
-    bat "line 02 >> " + resultHTMLFile
+    resultDetails = "Testing"
+    bat "echo + resultDetails + >> " + resultHTMLFile
+   // bat "line 01 >> " + resultHTMLFile
+   // bat "line 02 >> " + resultHTMLFile
 }
 
 
