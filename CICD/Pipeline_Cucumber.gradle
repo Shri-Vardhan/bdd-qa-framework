@@ -2,10 +2,10 @@ node('master') {
     def resultDetails = ""
     resultHTMLFile = 'Result.html'
 
-    //echo "Executing shell command... "
-    //mysh("ls -la ${WORKSPACE}")
-    //mysh('echo \'' + "Execution started at " + '\' > ' + resultHTMLFile)
     try {
+
+        createHtmlReportFile()
+
         printEnvironmentVariables()
         forLoopSyntax()
         comparingStringAndNumbers()
@@ -16,9 +16,6 @@ node('master') {
 
         //callDownStreamJob();
         //testonUnixSlave();
-
-        bat " echo some-text  > Result.html"
-        bat "echo more test to >> " + resultHTMLFile
 
 
     } catch (all) {
@@ -32,6 +29,11 @@ node('master') {
         }
 
     }
+}
+
+def createHtmlReportFile() {
+    bat " echo some-text  > Result.html"
+    bat "echo more test to >> " + resultHTMLFile
 }
 
 // Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
