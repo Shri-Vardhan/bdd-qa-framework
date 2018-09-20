@@ -14,7 +14,7 @@ node('master') {
         readYamlPropertiesFile()
         //readCSVFile()
 
-        callDownStreamJob();
+        //callDownStreamJob();
         //testonUnixSlave();
 
 
@@ -73,20 +73,14 @@ def callDownStreamJob() {
         def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
         bat "echo  $resultDetails >> " + resultHTMLFile
 
-        // bat "testing values >> " + resultHTMLFile
-        //bat "%resultDetails% >>  + resultHTMLFile"
-
-/*                bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
-        setJobResult(jobGuessNumber.result)
-        def returnValue = jobGuessNumber.buildVariables
-        resultDetails = "<div>Downloaded PRSE version : '" + returnValue['VERSION_NUMBER'] + "', full path : '" + returnValue['PRSE'] + "'</div>"
-        bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
-        echo "Job execution duration:" + jobGuessNumber.durationString*/
     }
 }
 
 // Method to print all Environment variables
 def printEnvironmentVariables() {
+    resultDetails = "Testing2"
+    bat "echo  $resultDetails >> " + resultHTMLFile
+
     echo "Environment variables..."
     echo "          Build number = ${env.BUILD_NUMBER}"
     echo "          Node Name = ${env.NODE_NAME}"
