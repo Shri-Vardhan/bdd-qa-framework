@@ -1,5 +1,6 @@
 package com.qa.automation.rest.steps;
 
+import cucumber.api.PendingException;
 import cucumber.api.java.en.Then;
 
 import java.time.Duration;
@@ -41,4 +42,9 @@ public class ParallelStep {
         return new Random().nextInt((max - min) + 1) + min;
     }
 
+    @Then("^test$")
+    public void test() throws Throwable {
+        // Write code here that turns the phrase above into concrete actions
+        throw new PendingException();
+    }
 }
