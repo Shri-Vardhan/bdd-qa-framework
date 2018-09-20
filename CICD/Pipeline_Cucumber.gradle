@@ -14,7 +14,7 @@ node('master') {
         readYamlPropertiesFile()
         //readCSVFile()
 
-       // callDownStreamJob();
+        callDownStreamJob();
         //testonUnixSlave();
 
 
@@ -35,8 +35,6 @@ def createHtmlReportFile() {
     bat " echo some-text  > Result.html"
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultHTMLFile
-   // bat "line 01 >> " + resultHTMLFile
-   // bat "line 02 >> " + resultHTMLFile
 }
 
 
@@ -62,8 +60,6 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
     return resultDetails
 }
 
-
-
 // Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
 def callDownStreamJob() {
     stage('ExecuteGuessNumber...') {
@@ -74,10 +70,11 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-       // def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
+        def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
+        bat "echo  $resultDetails >> " + resultHTMLFile
+
         // bat "testing values >> " + resultHTMLFile
         //bat "%resultDetails% >>  + resultHTMLFile"
-
 
 /*                bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
         setJobResult(jobGuessNumber.result)
