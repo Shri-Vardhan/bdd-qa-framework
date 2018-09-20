@@ -72,8 +72,8 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
         def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
-
-        bat "%resultDetails% >>  + resultHTMLFile"
+        bat "testing values >> " + resultHTMLFile
+        //bat "%resultDetails% >>  + resultHTMLFile"
 
 
 /*                bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
