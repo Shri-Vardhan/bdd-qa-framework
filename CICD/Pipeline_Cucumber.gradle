@@ -14,7 +14,7 @@ node('master') {
         readYamlPropertiesFile()
         //readCSVFile()
 
-        //callDownStreamJob();
+        callDownStreamJob();
         //testonUnixSlave();
 
 
@@ -70,7 +70,12 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-        def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
+
+        resultDetails = "Testing2"
+        bat "echo  $resultDetails >> " + resultHTMLFile
+
+
+        resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
         bat "echo  $resultDetails >> " + resultHTMLFile
 
     }
