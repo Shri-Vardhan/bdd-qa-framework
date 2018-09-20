@@ -4,21 +4,8 @@ node('master') {
     resultHTMLFile = 'test.html'
 
     try {
-
         createHtmlReportFile()
-
-        //printEnvironmentVariables()
-        //forLoopSyntax()
-        //comparingStringAndNumbers()
-
-        //readDotPropertiesFile()
-        //readYamlPropertiesFile()
-        //readCSVFile()
-
         callDownStreamJob();
-        //testonUnixSlave();
-
-
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
 
@@ -26,10 +13,7 @@ node('master') {
         stage('post-build') {
             echo "Finally block: Publisg reports here..."
             publishHTML([allowMissing: false, alwaysLinkToLastBuild: true, keepAll: true, reportDir: '', reportFiles: 'Result.html,test.html', reportName: 'Execution summary1', reportTitles: 'Execution summary2'])
-
-
         }
-
     }
 }
 
@@ -78,114 +62,6 @@ def callDownStreamJob() {
 
         bat "echo  $resultDetails >> " + resultHTMLFile
 
-    }
-}
-
-// Method to print all Environment variables
-def printEnvironmentVariables() {
-    resultDetails = "Testing2"
-    bat "echo  $resultDetails >> " + resultHTMLFile
-
-    echo "Environment variables..."
-    echo "          Build number = ${env.BUILD_NUMBER}"
-    echo "          Node Name = ${env.NODE_NAME}"
-    echo "          Job Name = ${env.JOB_NAME}"
-    echo "          Build Tag = ${env.BUILD_TAG}"
-    echo "          Jenkins URL = ${env.JENKINS_URL}"
-    echo "          Executor Number  = ${env.EXECUTOR_NUMBER}"
-    echo "          Java Home = ${env.JAVA_HOME}"
-    echo "          Workspace = ${env.WORKSPACE}"
-    echo "          SVN Revision = ${env.SVN_REVISION}"
-    echo "          CVS Branch  = ${env.CVS_BRANCH}"
-    echo "          Git Commit  = ${env.GIT_COMMIT}"
-    echo "          Git URL = ${env.GIT_URL}"
-    echo "          Git Branch = ${env.GIT_BRANCH}"
-
-
-}
-
-// Method showing syntax for for loop
-def forLoopSyntax() {
-    echo "For loop syntax..."
-    for (j = 0; j < 3; j++) {
-        println(j)
-    }
-}
-
-// Method showing how two numbers or strings can be compared
-def comparingStringAndNumbers() {
-    echo "Comparing two strings..."
-    if ("Chandra" == "Chandra") {
-        echo "Two strings match.."
-    }
-
-    echo "Comparing two number..."
-    a = 10;
-    b = 12;
-    if (a < b) {
-        echo "Number a value is less than number b value"
-    }
-}
-
-// Method showing how to read YAML properties file
-def readYamlPropertiesFile() {
-    def yaml = readYaml file: "./rest/src/test/resources/Properties/properties.yml"
-    echo "Property values read from YAML file..."
-    echo "'         yaml.live.server' = ${yaml.live.server}"
-    echo "'         yaml.live.port' = ${yaml.live.port}"
-
-    echo "'         yaml.test.server' = ${yaml.test.server}"
-    echo "'         yaml.test.port' = ${yaml.test.port}"
-}
-
-// Method showing how to read xls file
-def readCSVFile() {
-    echo "Accessing values from CSV as properties file..."
-    def fileContent = readFile('./rest/src/test/resources/Properties/properties.csv')
-
-    def splitContent = fileContent.split('\n')
-    echo "          Total number of entries found in CSV file = ${splitContent.size()}"
-    for (int i = 0; i < splitContent.size(); i++) {
-        echo "          Line ${i} entries...   = ${splitContent[i].toString()} \n "
-    }
-
-    def colHeading = splitContent[0].split(',')
-    echo "          Total number of columns found = ${colHeading.size()}"
-    for (int i = 0; i < colHeading.size(); i++) {
-        echo "          Column Headers ${i} ...   = ${colHeading[i].toString()} \n "
-    }
-}
-
-// Method showing how to read .properties file
-def readDotPropertiesFile() {
-    def props = readProperties file: './rest/src/test/resources/Properties/test.properties'
-
-    echo "Property values read from .property file..."
-    def server = props['server']
-    echo "          Server = ${server}"
-    def port = props['port']
-    echo "          Port number = ${port}"
-}
-
-//Custom method to execute sh command on Linux box.
-def mysh(cmd) {
-    sh('#!/bin/sh -e\n' + cmd)
-}
-
-// Calling this job
-def testonUnixSlave() {
-    downloadRepositoryToUnixWorkSpace()
-    stage('Executing tests on Unix workspace...') {
-        echo 'Executing tests on Unix workspace...'
-        sh "/opt/maven/bin/mvn test -pl common,rest -Denv=pre-production -Dcucumber.options=\"--tags @JenkinSlave\""
-    }
-}
-
-// Download code on to Unix slave - workspace
-def downloadRepositoryToUnixWorkSpace() {
-    stage('Downloading repo to Unix workspace..') {
-        echo 'Downloading repo to Unix workspace..'
-        sh "/opt/maven/bin/mvn clean compile -pl common,rest -Denv=pre-production"
     }
 }
 
