@@ -44,7 +44,6 @@ public class ParallelStep {
 
     @Then("^test$")
     public void test() throws Throwable {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
+        System.out.println("test");
     }
 }
