@@ -73,7 +73,7 @@ def callDownStreamJob() {
                 ]
         def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
 
-        bat 'resultDetails >> ' + resultHTMLFile
+        bat "%resultDetails% >>  + resultHTMLFile"
 
 
 /*                bat "echo '\' + resultDetails + '\' >> ' + resultHTMLFile"
