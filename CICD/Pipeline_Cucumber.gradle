@@ -33,8 +33,7 @@ node('master') {
 
 def createHtmlReportFile() {
     bat " echo some-text  > Result.html"
-    bat "Line 01 >> " + resultHTMLFile
-    bat "Line 02 >> " + resultHTMLFile
+    bat "echo more test to >> " + resultHTMLFile
 }
 
 
@@ -72,9 +71,8 @@ def callDownStreamJob() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
-        def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
-        echo resultDetails
-       // bat "testing values >> " + resultHTMLFile
+       // def resultDetails = createResultSummary("Guess Number", jobGuessNumber, false)
+        // bat "testing values >> " + resultHTMLFile
         //bat "%resultDetails% >>  + resultHTMLFile"
 
 
