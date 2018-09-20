@@ -51,6 +51,20 @@ def callDownStreamJob() {
 def printEnvironmentVariables() {
     echo "Environment variables..."
     echo "          Build number = ${env.BUILD_NUMBER}"
+    echo "          Node Name = ${env.NODE_NAME}"
+    echo "          Job Name = ${env.JOB_NAME}"
+    echo "          Build Tag = ${env.BUILD_TAG}"
+    echo "          Jenkins URL = ${env.JENKINS_URL}"
+    echo "          Executor Number  = ${env.EXECUTOR_NUMBER}"
+    echo "          Java Home = ${env.JAVA_HOME}"
+    echo "          Workspace = ${env.WORKSPACE}"
+    echo "          SVN Revision = ${env.SVN_REVISION}"
+    echo "          CVS Branch  = ${env.CVS_BRANCH}"
+    echo "          Git Commit  = ${env.GIT_COMMIT}"
+    echo "          Git URL = ${env.GIT_URL}"
+    echo "          Git Branch = ${env.GIT_BRANCH}"
+
+
 }
 
 // Method showing syntax for for loop
