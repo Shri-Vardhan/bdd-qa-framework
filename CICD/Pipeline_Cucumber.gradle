@@ -6,12 +6,12 @@ node('master') {
 
         createHtmlReportFile()
 
-        printEnvironmentVariables()
-        forLoopSyntax()
-        comparingStringAndNumbers()
+        //printEnvironmentVariables()
+        //forLoopSyntax()
+        //comparingStringAndNumbers()
 
-        readDotPropertiesFile()
-        readYamlPropertiesFile()
+        //readDotPropertiesFile()
+        //readYamlPropertiesFile()
         //readCSVFile()
 
         callDownStreamJob();
@@ -69,7 +69,7 @@ def callDownStreamJob() {
         def jobGuessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
-                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "master"],
+                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
                         [$class: 'StringParameterValue', name: 'PIPELINE_SCRIPT', value: "Pipeline_Serial"]
                 ]
 
