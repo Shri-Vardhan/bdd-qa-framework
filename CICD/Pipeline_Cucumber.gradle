@@ -28,7 +28,6 @@ node('master') {
     }
 }
 
-
 def createHtmlReportFiles() {
     bat " echo ^<H1^> Read Properties execution summary report ^</h1^> > ReadProperties.html"
     bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
@@ -84,7 +83,7 @@ def callReadProperties() {
 
         def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
         def date = new Date()
-        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultReadProperties
 
         def readProperties = build job: 'ReadProperties', propagate: true,
                 parameters: [
