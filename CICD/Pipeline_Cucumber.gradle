@@ -31,14 +31,15 @@ node('master') {
 
 def createHtmlReportFiles() {
     createHTMLReportFile("ReadProperties")
-    createHTMLReportFile("GuessNumber")
+    //createHTMLReportFile("GuessNumber")
 
     //bat " echo ^<H1^> some text ^</h1^> > ReadProperties.html"
     //bat " echo ^<H1^> some text ^</H1^> > GuessNumber.html"
 }
 
 createHTMLReportFile(reportTitle){
-    bat " echo ^<H1^> $reportTitle ^</h1^> > $reportTitle.html"
+    bat " echo ^<H1^> $reportTitle ^</h1^> > ReadProperties.html"
+    bat " echo ^<H1^> $reportTitle ^</h1^> > GuessNumber.html"
 }
 
 
