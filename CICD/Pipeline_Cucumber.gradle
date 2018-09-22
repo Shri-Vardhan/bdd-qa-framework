@@ -37,9 +37,11 @@ def createHtmlReportFiles() {
     //bat " echo ^<H1^> some text ^</H1^> > GuessNumber.html"
 }
 
-createHTMLReportFile(reportTitle){
-    bat " echo ^<H1^>" +reportTitle +"^</h1^> > ReadProperties.html"
-    bat " echo ^<H1^>" + reportTitle +"^</h1^> > GuessNumber.html"
+createHTMLReportFile(reportTitle) {
+    def command;
+    command = "^<H1^>" + reportTitle + "^</h1^> > " + reportTitle + ".html"
+    bat " echo " + command
+    // bat " echo ^<H1^>" + reportTitle +"^</h1^> > GuessNumber.html"
 }
 
 
