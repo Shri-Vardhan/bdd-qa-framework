@@ -96,7 +96,7 @@ def callReadProperties() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "ReadProperties"]
                 ]
-        resultDetails = createResultSummary("Read Properties", readProperties, true)
+        resultDetails = createResultSummary("Read Properties", readProperties, false)
         bat "echo  $resultDetails >> " + resultReadProperties
     }
 }
