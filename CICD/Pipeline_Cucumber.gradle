@@ -40,6 +40,7 @@ def createHtmlReportFiles() {
 createHTMLReportFile(reportTitle) {
     def command;
     command = "^<H1^>" + reportTitle + "^</h1^> > " + reportTitle + ".html"
+    echo command;
     bat " echo " + command
     // bat " echo ^<H1^>" + reportTitle +"^</h1^> > GuessNumber.html"
 }
