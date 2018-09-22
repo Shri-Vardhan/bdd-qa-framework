@@ -20,7 +20,7 @@ node('master') {
                     alwaysLinkToLastBuild: true,
                     keepAll              : true,
                     reportDir            : '',
-                    reportFiles          : 'GuessNumber.html,ReadProperties.html',
+                    reportFiles          : 'GuessNumber1.html,ReadProperties1.html',
                     reportName           : 'Execution summary',
                     reportTitles         : 'GuessNumberReports, ReadPropertiesReports'
             ])
@@ -30,8 +30,8 @@ node('master') {
 
 
 def createHtmlReportFile() {
-    bat " echo some text ReadProperties.html"
-    bat " echo some text GuessNumber.html"
+    bat " echo some text ReadProperties1.html"
+    bat " echo some text GuessNumber1.html"
 /*
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultGuessNumber
