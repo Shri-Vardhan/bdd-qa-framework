@@ -29,8 +29,12 @@ node('master') {
 }
 
 def createHtmlReportFiles() {
-    bat " echo ^<H1^> Read Properties execution summary report ^</h1^> > ReadProperties.html"
-    bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
+    bat " echo ^<head^>^<style^>p.green {border: 2px solid green;border-radius: 12px;}^</style^>^</head^> > ReadProperties.html"
+    bat " echo ^<head^>^<style^>p.green {border: 2px solid green;border-radius: 12px;}^</style^>^</head^> > GuessNumber.html"
+
+
+//    bat " echo ^<H1^> Read Properties execution summary report ^</h1^> > ReadProperties.html"
+ //   bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
 }
 
 
