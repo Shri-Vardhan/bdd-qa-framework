@@ -38,8 +38,8 @@ def createHtmlReportFiles() {
 }
 
 createHTMLReportFile(reportTitle){
-    bat " echo ^<H1^> $reportTitle ^</h1^> > ReadProperties.html"
-    bat " echo ^<H1^> $reportTitle ^</h1^> > GuessNumber.html"
+    bat " echo ^<H1^>" +reportTitle +"^</h1^> > ReadProperties.html"
+    bat " echo ^<H1^>" + reportTitle +"^</h1^> > GuessNumber.html"
 }
 
 
