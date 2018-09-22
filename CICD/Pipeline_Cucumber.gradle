@@ -2,8 +2,8 @@ import java.text.SimpleDateFormat
 
 node('master') {
     def resultDetails = ""
-    resultGuessNumber = 'GuessNumber.html'
-    //resultReadProperties = 'ReadProperties.html'
+    resultGuessNumber = 'GuessNumber1.html'
+    resultReadProperties = 'ReadProperties1.html'
 
     try {
         createHtmlReportFile()
