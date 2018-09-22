@@ -2,6 +2,11 @@ import java.text.SimpleDateFormat
 
 node('master') {
     def resultDetails = ""
+
+    def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+    def date = new Date()
+
+
     resultGuessNumber = 'GuessNumber.html'
     resultReadProperties = 'ReadProperties.html'
 
@@ -66,8 +71,7 @@ def callRandomNumberGuess() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
 
-        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
-        def date = new Date()
+
         bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
 
         def guessNumber = build job: 'GuessNumber', propagate: false,
@@ -86,9 +90,7 @@ def callReadProperties() {
     stage('ExecuteReadProperties...') {
         echo 'Executing Read Properties...'
 
-        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
-        def date = new Date()
-        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultReadProperties
 
         def readProperties = build job: 'ReadProperties', propagate: false,
                 parameters: [
