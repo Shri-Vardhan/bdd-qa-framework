@@ -30,12 +30,9 @@ node('master') {
 
 
 def createHtmlReportFile() {
-    bat " echo some text > ReadProperties.html"
-    bat " echo some text > GuessNumber.html"
-/*
-    resultDetails = "Testing"
-    bat "echo  $resultDetails >> " + resultGuessNumber
-*/
+    bat " echo ^<H1^> some text ^</h1^> > ReadProperties.html"
+    bat " echo ^<H1^> some text ^</H1^> > GuessNumber.html"
+
 }
 
 
@@ -76,7 +73,7 @@ def callRandomNumberGuess() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "Pipeline_Serial"]
                 ]
-        resultDetails = createResultSummary("Guess Number", guessNumber, false)
+        resultDetails = createResultSummary("Guess Number", guessNumber, true)
         bat "echo  $resultDetails >> " + resultGuessNumber
     }
 }
@@ -90,14 +87,14 @@ def callReadProperties() {
         def date = new Date()
         bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
 
-        def readProperties = build job: 'ReadProperties', propagate: false,
+        def readProperties = build job: 'ReadProperties', propagate: true,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "ReadProperties"]
                 ]
         resultDetails = createResultSummary("Read Properties", readProperties, false)
-        bat "echo  $resultDetails >> " + resultGuessNumber
+        bat "echo  $resultDetails >> " + resultReadProperties
     }
 }
 
