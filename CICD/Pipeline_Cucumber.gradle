@@ -2,8 +2,8 @@ import java.text.SimpleDateFormat
 
 node('master') {
     def resultDetails = ""
-    resultGuessNumber = 'GuessNumber1.html'
-    resultReadProperties = 'ReadProperties1.html'
+    resultGuessNumber = 'GuessNumber.html'
+    resultReadProperties = 'ReadProperties.html'
 
     try {
         createHtmlReportFile()
@@ -20,7 +20,7 @@ node('master') {
                     alwaysLinkToLastBuild: true,
                     keepAll              : true,
                     reportDir            : '',
-                    reportFiles          : 'GuessNumber1.html,ReadProperties1.html',
+                    reportFiles          : 'GuessNumber.html,ReadProperties.html',
                     reportName           : 'Execution summary',
                     reportTitles         : 'GuessNumberReports, ReadPropertiesReports'
             ])
@@ -30,8 +30,8 @@ node('master') {
 
 
 def createHtmlReportFile() {
-    bat " echo some text ReadProperties1.html"
-    bat " echo some text GuessNumber1.html"
+    bat " echo some text ReadProperties.html"
+    bat " echo some text GuessNumber.html"
 /*
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultGuessNumber
