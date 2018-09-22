@@ -66,8 +66,9 @@ def callRandomNumberGuess() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
 
-       // resultDetails = writeDateTime()
-       // bat "echo  $resultDetails >> " + resultGuessNumber
+        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        def date = new Date()
+        bat "echo  execution data and time: $dateFormat.format(date) >> " + resultGuessNumber
 
         def guessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
@@ -84,6 +85,11 @@ def callRandomNumberGuess() {
 def callReadProperties() {
     stage('ExecuteReadProperties...') {
         echo 'Executing Read Properties...'
+
+        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        def date = new Date()
+        bat "echo  execution data and time: $dateFormat.format(date) >> " + resultReadProperties
+
         def readProperties = build job: 'ReadProperties', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
