@@ -95,12 +95,3 @@ def callReadProperties() {
         bat "echo  $resultDetails >> " + resultReadProperties
     }
 }
-
-
-def writeDateTime() {
-    def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
-    def date = new Date()
-    // mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + executionDateTime)
-    bat "echo Execution started at " + dateFormat.format(date) + ' > ' executionDateTime
-    return executionDateTime
-}
