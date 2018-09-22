@@ -32,9 +32,8 @@ def createHtmlReportFiles() {
     bat " echo ^<head^>^<style^>p.green {border: 2px solid green;border-radius: 12px;}^</style^>^</head^> > ReadProperties.html"
     bat " echo ^<head^>^<style^>p.green {border: 2px solid green;border-radius: 12px;}^</style^>^</head^> > GuessNumber.html"
 
-
 //    bat " echo ^<H1^> Read Properties execution summary report ^</h1^> > ReadProperties.html"
- //   bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
+    //   bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
 }
 
 
@@ -52,7 +51,9 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
     if (buildObject != null) {
         resultDetails = resultDetails + '^<div^>^<h3^>' + runTitle + '^</h3^>^</div^>'
         if (addCucumberPath) {
-            resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
+            //resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
+
+            resultDetails = resultDetails + "^<p class=\"green\"^> Build Number " + buildObject.number + "^</p^>"
         } else {
             resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^> ^</td^>^</tr^>^</table^>"
         }
