@@ -53,8 +53,7 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
     if (buildObject != null) {
         resultDetails = resultDetails + '^<div^>^<h3^>' + runTitle + '^</h3^>^</div^>'
         if (addCucumberPath) {
-            resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "some more URL here"
-                    //"cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
+            resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
         } else {
             resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^> ^</td^>^</tr^>^</table^>"
         }
@@ -97,7 +96,7 @@ def callReadProperties() {
                         [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "ReadProperties"]
                 ]
-        resultDetails = createResultSummary("Read Properties", readProperties, false)
+        resultDetails = createResultSummary("Read Properties", readProperties, true)
         bat "echo  $resultDetails >> " + resultReadProperties
     }
 }
