@@ -66,8 +66,8 @@ def callRandomNumberGuess() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
 
-        resultDetails = writeDateTime()
-        bat "echo  $resultDetails >> " + resultGuessNumber
+       // resultDetails = writeDateTime()
+       // bat "echo  $resultDetails >> " + resultGuessNumber
 
         def guessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
