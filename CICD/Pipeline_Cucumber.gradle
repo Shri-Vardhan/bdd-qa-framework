@@ -8,7 +8,7 @@ node('master') {
     try {
         createHtmlReportFile()
         callRandomNumberGuess();
-       // callReadProperties()
+        callReadProperties()
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
 
@@ -30,8 +30,8 @@ node('master') {
 
 
 def createHtmlReportFile() {
-    bat " echo some-text  > ReadProperties.html"
-    bat " echo some-text  > GuessNumber.html"
+    bat " echo   > ReadProperties.html"
+    bat " echo   > GuessNumber.html"
 /*
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultGuessNumber
@@ -61,14 +61,14 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
     return resultDetails
 }
 
-// Method showing how to call a down stream job: Below method will call a different Jenkin job on windows slave
+
 def callRandomNumberGuess() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
 
         def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
         def date = new Date()
-        bat "echo  execution data and time:" + dateFormat.format(date) + "  >> " + resultGuessNumber
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
 
         def guessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
@@ -86,9 +86,9 @@ def callReadProperties() {
     stage('ExecuteReadProperties...') {
         echo 'Executing Read Properties...'
 
-        //def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
-        //def date = new Date()
-       // bat "echo  execution data and time: $dateFormat.format(date) >> " + resultReadProperties
+        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        def date = new Date()
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
 
         def readProperties = build job: 'ReadProperties', propagate: false,
                 parameters: [
