@@ -30,8 +30,8 @@ node('master') {
 
 
 def createHtmlReportFile() {
-    bat " echo   > ReadProperties.html"
-    bat " echo   > GuessNumber.html"
+    bat " echo ReadProperties.html"
+    bat " echo GuessNumber.html"
 /*
     resultDetails = "Testing"
     bat "echo  $resultDetails >> " + resultGuessNumber
