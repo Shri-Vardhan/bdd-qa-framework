@@ -88,7 +88,7 @@ def callReadProperties() {
 
         def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
         def date = new Date()
-        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultReadProperties
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
 
         def readProperties = build job: 'ReadProperties', propagate: false,
                 parameters: [
@@ -97,7 +97,7 @@ def callReadProperties() {
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "ReadProperties"]
                 ]
         resultDetails = createResultSummary("Read Properties", readProperties, false)
-        bat "echo  $resultDetails >> " + resultReadProperties
+        bat "echo  $resultDetails >> " + resultGuessNumber
     }
 }
 
