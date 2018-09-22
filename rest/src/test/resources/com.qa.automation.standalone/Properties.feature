@@ -1,4 +1,4 @@
-@All
+@All @ReadProperties
 Feature: Feature file to read property values
 
   Scenario: Scenario to read properties defined in local module
