@@ -18,7 +18,7 @@ node('master') {
                     alwaysLinkToLastBuild: true,
                     keepAll              : true,
                     reportDir            : '',
-                    reportFiles          : 'GuessNumber.html,test.html',
+                    reportFiles          : 'GuessNumber.html,ReadProperties.html',
                     reportName           : 'Execution summary',
                     reportTitles         : 'GuessNumberReports, ReadPropertiesReports'
             ])
