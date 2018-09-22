@@ -68,7 +68,7 @@ def callRandomNumberGuess() {
 
         def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
         def date = new Date()
-        bat "echo  execution data and time: $dateFormat.format(date) >> " + resultGuessNumber
+       // bat "echo  execution data and time: $dateFormat.format(date) >> " + resultGuessNumber
 
         def guessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
@@ -86,9 +86,9 @@ def callReadProperties() {
     stage('ExecuteReadProperties...') {
         echo 'Executing Read Properties...'
 
-        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
-        def date = new Date()
-        bat "echo  execution data and time: $dateFormat.format(date) >> " + resultReadProperties
+        //def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        //def date = new Date()
+       // bat "echo  execution data and time: $dateFormat.format(date) >> " + resultReadProperties
 
         def readProperties = build job: 'ReadProperties', propagate: false,
                 parameters: [
