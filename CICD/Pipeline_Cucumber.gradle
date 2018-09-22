@@ -53,7 +53,11 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
         if (addCucumberPath) {
             //resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
 
-            resultDetails = resultDetails + "^<p class=\"green\"^> Build Number " + buildObject.number + "^</p^>"
+            resultDetails = resultDetails + "^<p class=\"green\"^> Build Number " + buildObject.number
+            resultDetails = resultDetails + "^<p class=\"green\"^> Result " + buildObject.number
+            resultDetails = resultDetails + "^<p class=\"green\"^> Duration " + buildObject.number + "^</p^>"
+
+
         } else {
             resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^> ^</td^>^</tr^>^</table^>"
         }
