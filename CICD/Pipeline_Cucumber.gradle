@@ -1,6 +1,8 @@
+import java.text.SimpleDateFormat
+
 node('master') {
     def resultDetails = ""
-    resultHTMLFile = 'GuessNumber.html'
+    resultGuessNumber = 'GuessNumber.html'
     resultReadProperties = 'ReadProperties.html'
 
     try {
@@ -26,12 +28,13 @@ node('master') {
     }
 }
 
+
 def createHtmlReportFile() {
     bat " echo some-text  > ReadProperties.html"
     bat " echo some-text  > GuessNumber.html"
 /*
     resultDetails = "Testing"
-    bat "echo  $resultDetails >> " + resultHTMLFile
+    bat "echo  $resultDetails >> " + resultGuessNumber
 */
 }
 
@@ -62,6 +65,10 @@ def createResultSummary(runTitle, buildObject, addCucumberPath) {
 def callRandomNumberGuess() {
     stage('ExecuteGuessNumber...') {
         echo 'Executing guess number...'
+
+        resultDetails = writeDateTime()
+        bat "echo  $resultDetails >> " + resultGuessNumber
+
         def guessNumber = build job: 'GuessNumber', propagate: false,
                 parameters: [
                         [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
@@ -69,7 +76,7 @@ def callRandomNumberGuess() {
                         [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "Pipeline_Serial"]
                 ]
         resultDetails = createResultSummary("Guess Number", guessNumber, false)
-        bat "echo  $resultDetails >> " + resultHTMLFile
+        bat "echo  $resultDetails >> " + resultGuessNumber
     }
 }
 
@@ -86,4 +93,13 @@ def callReadProperties() {
         resultDetails = createResultSummary("Read Properties", readProperties, false)
         bat "echo  $resultDetails >> " + resultReadProperties
     }
+}
+
+
+def writeDateTime() {
+    def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+    def date = new Date()
+    // mysh('echo \'' + "Execution started at " + dateFormat.format(date) + '\' > ' + executionDateTime)
+    bat "echo Execution started at " + dateFormat.format(date) + ' > ' executionDateTime
+    return executionDateTime
 }
