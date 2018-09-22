@@ -6,7 +6,7 @@ node('master') {
     resultReadProperties = 'ReadProperties.html'
 
     try {
-        createHtmlReportFile()
+        createHtmlReportFiles()
         callRandomNumberGuess();
         callReadProperties()
     } catch (all) {
@@ -29,10 +29,16 @@ node('master') {
 }
 
 
-def createHtmlReportFile() {
-    bat " echo ^<H1^> some text ^</h1^> > ReadProperties.html"
-    bat " echo ^<H1^> some text ^</H1^> > GuessNumber.html"
+def createHtmlReportFiles() {
+    createHTMLReportFile("Read Properties")
+    createHTMLReportFile("Guess Number")
 
+    //bat " echo ^<H1^> some text ^</h1^> > ReadProperties.html"
+    //bat " echo ^<H1^> some text ^</H1^> > GuessNumber.html"
+}
+
+createHTMLReportFile(reportTitle){
+    bat " echo ^<H1^> $reportTitle ^</h1^> > $reportTitle.html"
 }
 
 
