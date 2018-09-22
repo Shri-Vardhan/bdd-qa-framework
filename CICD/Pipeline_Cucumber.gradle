@@ -8,7 +8,7 @@ node('master') {
     try {
         createHtmlReportFile()
         callRandomNumberGuess();
-        callReadProperties()
+       // callReadProperties()
     } catch (all) {
         echo "Catch block section: Write send email logic here..."
 
