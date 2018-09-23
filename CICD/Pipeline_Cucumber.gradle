@@ -1,0 +1,97 @@
+import java.text.SimpleDateFormat
+
+node('master') {
+    def resultDetails = ""
+    resultGuessNumber = 'GuessNumber.html'
+    resultReadProperties = 'ReadProperties.html'
+
+    try {
+        createHtmlReportFiles()
+        callRandomNumberGuess();
+        callReadProperties()
+    } catch (all) {
+        echo "Catch block section: Write send email logic here..."
+
+    } finally {
+        stage('post-build') {
+            echo "Finally block: Publisg reports here..."
+            publishHTML([
+                    allowMissing         : false,
+                    alwaysLinkToLastBuild: true,
+                    keepAll              : true,
+                    reportDir            : '',
+                    reportFiles          : 'GuessNumber.html,ReadProperties.html',
+                    reportName           : 'Execution summary',
+                    reportTitles         : 'GuessNumberReports, ReadPropertiesReports'
+            ])
+        }
+    }
+}
+
+def createHtmlReportFiles() {
+    bat " echo ^<H1^> Read Properties execution summary report ^</h1^> > ReadProperties.html"
+    bat " echo ^<H1^> Guess Number execution summary report ^</H1^> > GuessNumber.html"
+}
+
+
+def createResultSummary(runTitle, buildObject, addCucumberPath) {
+    def colorValue = "#b3ff66"
+    if (buildObject.currentResult == "FAILURE") {
+        currentBuild.result = 'FAILURE'
+        colorValue = "#ff9999"
+    }
+    if (buildObject.currentResult == "ABORTED") {
+        currentBuild.result = 'ABORTED'
+        colorValue = "#e0e0e0"
+    }
+    def resultDetails = ""
+    if (buildObject != null) {
+        resultDetails = resultDetails + '^<div^>^<h3^>' + runTitle + '^</h3^>^</div^>'
+        if (addCucumberPath) {
+            resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^>,    ^<a href=\"" + buildObject.absoluteUrl + "cucumber-html-reports/overview-features.html\" target=\"_blank\"^>Cucumber Report^</a^>^</td^>^</tr^>^</table^>"
+        } else {
+            resultDetails = resultDetails + "^<table^>^<tr^>^<td style='width: 1000px' bgcolor='" + colorValue + "'^>Build Number : '" + buildObject.number + "', Status : '" + buildObject.currentResult + "', Execution duration : '" + buildObject.durationString + "', Current build log : ^<a href=\"" + buildObject.absoluteUrl + "console\" target=\"_blank\"^>Click Here^</a^> ^</td^>^</tr^>^</table^>"
+        }
+    }
+    return resultDetails
+}
+
+
+def callRandomNumberGuess() {
+    stage('ExecuteGuessNumber...') {
+        echo 'Executing guess number...'
+
+        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        def date = new Date()
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultGuessNumber
+
+        def guessNumber = build job: 'GuessNumber', propagate: false,
+                parameters: [
+                        [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
+                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
+                        [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "Pipeline_Serial"]
+                ]
+        resultDetails = createResultSummary("Guess Number", guessNumber, true)
+        bat "echo  $resultDetails >> " + resultGuessNumber
+    }
+}
+
+
+def callReadProperties() {
+    stage('ExecuteReadProperties...') {
+        echo 'Executing Read Properties...'
+
+        def dateFormat = new SimpleDateFormat("dd_MM_yyyy_HH:mm")
+        def date = new Date()
+        bat "echo  Execution DateTime:" + dateFormat.format(date) + "  >> " + resultReadProperties
+
+        def readProperties = build job: 'ReadProperties', propagate: true,
+                parameters: [
+                        [$class: 'StringParameterValue', name: 'AGENT_NAME', value: "master"],
+                        [$class: 'StringParameterValue', name: 'BRANCH_NAME', value: "unix"],
+                        [$class: 'StringParameterValue', name: 'SCRIPT_NAME', value: "ReadProperties"]
+                ]
+        resultDetails = createResultSummary("Read Properties", readProperties, false)
+        bat "echo  $resultDetails >> " + resultReadProperties
+    }
+}
